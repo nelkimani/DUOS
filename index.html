@@ -1428,6 +1428,21 @@ function downloadRangeReport(days, label){
   const dineinCount = orders.filter(o=>o.type==='dinein').length;
   const lostQty = lost.reduce((s,l)=>s+l.qty,0);
 
+  const locTally = {};
+  orders.forEach(o=>{ if(!locTally[o.office]) locTally[o.office]={count:0, revenue:0}; locTally[o.office].count++; locTally[o.office].revenue+=o.total; });
+  const busiestEntry = Object.entries(locTally).sort((a,b)=> b[1].count - a[1].count || b[1].revenue - a[1].revenue)[0];
+  let busiestLabel = busiestEntry ? `${busiestEntry[0]} (${busiestEntry[1].count} order${busiestEntry[1].count>1?'s':''})` : 'No orders yet';
+  if(busiestLabel.length>50) busiestLabel = busiestLabel.slice(0,50)+'…';
+
+  const topItemEntry = (()=>{
+    const tally = {};
+    orders.forEach(o=>o.items.forEach(i=>{ tally[i.name] = (tally[i.name]||0)+i.qty; }));
+    const sorted = Object.entries(tally).sort((a,b)=>b[1]-a[1]);
+    let label = sorted.length ? `${sorted[0][0]} (${sorted[0][1]} sold)` : 'No items sold yet';
+    if(label.length>50) label = label.slice(0,50)+'…';
+    return label;
+  })();
+
   doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.text('Summary', marginX, y); y+=6;
   doc.setFont('helvetica','normal'); doc.setFontSize(9.5);
   [
@@ -1435,8 +1450,10 @@ function downloadRangeReport(days, label){
     ['Total orders', `${orders.length}`],
     ['Delivery orders', `${deliveryCount}`],
     ['Dine-in orders', `${dineinCount}`],
+    ['Busiest location', busiestLabel],
+    ['Best-selling item', topItemEntry],
     ['Cutlery lost / broken', `${lostQty}`],
-  ].forEach(([k,v])=>{ doc.text(k, marginX, y); doc.text(v, marginX+90, y); y+=5.5; });
+  ].forEach(([k,v])=>{ doc.text(k, marginX, y); doc.text(v, marginX+50, y); y+=5.5; });
   y+=5;
 
   checkBreak();
