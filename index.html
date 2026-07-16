@@ -10,121 +10,48 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Duos Connect">
-<title>Duos Signature Kitchen — Chuka Office Delivery &amp; Cutlery Tracker</title>
+<title>Duos Signature Kitchen — Order, Dispatch &amp; Cutlery Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root{
-    --ink:#1F2A1E;
-    --paper:#EFE8D8;
-    --leaf:#3D5A3D;
-    --leaf-deep:#28381F;
-    --mango:#E0932C;
-    --mango-deep:#B5701A;
-    --chalk:#FAF7F0;
-    --rust:#B23A2E;
-    --line: rgba(31,42,30,0.15);
-    --shadow: 0 8px 24px rgba(31,42,30,0.18);
-    --radius: 10px;
+    --ink:#1F2A1E; --paper:#EFE8D8; --leaf:#3D5A3D; --leaf-deep:#28381F;
+    --mango:#E0932C; --mango-deep:#B5701A; --chalk:#FAF7F0; --rust:#B23A2E;
+    --line: rgba(31,42,30,0.15); --shadow: 0 8px 24px rgba(31,42,30,0.18); --radius: 10px;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;background:var(--ink);}
-  body{
-    font-family:'Space Grotesk', sans-serif;
-    color:var(--ink);
-    min-height:100vh;
-  }
+  body{ font-family:'Space Grotesk', sans-serif; color:var(--ink); min-height:100vh; }
   ::selection{ background: var(--mango); color: var(--chalk); }
 
-  .app{
-    max-width:1180px;
-    margin:0 auto;
-    background:var(--paper);
-    min-height:100vh;
-    background-image:
-      radial-gradient(circle at 1px 1px, rgba(31,42,30,0.06) 1px, transparent 0);
-    background-size: 18px 18px;
-  }
+  .app{ max-width:1180px; margin:0 auto; background:var(--paper); min-height:100vh;
+    background-image: radial-gradient(circle at 1px 1px, rgba(31,42,30,0.06) 1px, transparent 0);
+    background-size: 18px 18px; }
 
-  /* ---------- HEADER ---------- */
-  header.top{
-    background:var(--leaf-deep);
-    color:var(--chalk);
-    padding:22px 28px 20px;
-    border-bottom:6px solid var(--mango);
-    position:relative;
-    overflow:hidden;
-  }
-  header.top::after{
-    content:"";
-    position:absolute; right:-40px; top:-40px; width:180px; height:180px;
-    background: radial-gradient(circle, rgba(224,147,44,0.25) 0%, transparent 70%);
-  }
+  header.top{ background:var(--leaf-deep); color:var(--chalk); padding:22px 28px 20px;
+    border-bottom:6px solid var(--mango); position:relative; overflow:hidden; }
+  header.top::after{ content:""; position:absolute; right:-40px; top:-40px; width:180px; height:180px;
+    background: radial-gradient(circle, rgba(224,147,44,0.25) 0%, transparent 70%); }
   .brandrow{ display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:10px; }
   .brand{ display:flex; align-items:baseline; gap:12px; }
-  .brand h1{
-    font-family:'Fraunces', serif;
-    font-weight:900;
-    font-size:28px;
-    margin:0;
-    letter-spacing:-0.01em;
-  }
-  .brand .mark{
-    display:inline-flex; align-items:center; justify-content:center;
-    width:38px;height:38px; border-radius:50%;
-    background:var(--mango); color:var(--leaf-deep); font-weight:700; font-family:'Fraunces',serif;
-    font-size:16px; flex:none;
-  }
-  .tagline{
-    font-family:'JetBrains Mono', monospace;
-    font-size:11.5px;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    color: rgba(250,247,240,0.65);
-    margin-top:4px;
-  }
-  .clock{
-    font-family:'JetBrains Mono', monospace;
-    font-size:12.5px;
-    color: rgba(250,247,240,0.85);
-    text-align:right;
-  }
+  .brand h1{ font-family:'Fraunces', serif; font-weight:900; font-size:28px; margin:0; letter-spacing:-0.01em; }
+  .brand .mark{ display:inline-flex; align-items:center; justify-content:center; width:38px;height:38px; border-radius:50%;
+    background:var(--mango); color:var(--leaf-deep); font-weight:700; font-family:'Fraunces',serif; font-size:16px; flex:none; }
+  .tagline{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase;
+    color: rgba(250,247,240,0.65); margin-top:4px; }
+  .clock{ font-family:'JetBrains Mono', monospace; font-size:12.5px; color: rgba(250,247,240,0.85); text-align:right; }
   .clock b{ color:var(--mango); }
+  .clock .resetlink{ display:block; margin-top:5px; font-size:10px; color:rgba(250,247,240,0.4); cursor:pointer; text-decoration:underline; }
+  .clock .resetlink:hover{ color:var(--chalk); }
 
-  /* ---------- NAV ---------- */
-  nav.tabs{
-    display:flex;
-    gap:2px;
-    background:var(--leaf-deep);
-    padding:0 24px;
-    overflow-x:auto;
-  }
-  nav.tabs button{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:600;
-    font-size:13.5px;
-    letter-spacing:.01em;
-    background:transparent;
-    color: rgba(250,247,240,0.6);
-    border:none;
-    padding:13px 18px 12px;
-    cursor:pointer;
-    border-bottom:3px solid transparent;
-    white-space:nowrap;
-    display:flex; align-items:center; gap:7px;
-  }
-  nav.tabs button .n{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10px;
-    background:rgba(250,247,240,0.12);
-    padding:1px 6px;
-    border-radius:20px;
-  }
-  nav.tabs button.active{
-    color:var(--chalk);
-    border-bottom-color:var(--mango);
-  }
+  nav.tabs{ display:flex; gap:2px; background:var(--leaf-deep); padding:0 24px; overflow-x:auto; }
+  nav.tabs button{ font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:13.5px; letter-spacing:.01em;
+    background:transparent; color: rgba(250,247,240,0.6); border:none; padding:13px 18px 12px; cursor:pointer;
+    border-bottom:3px solid transparent; white-space:nowrap; display:flex; align-items:center; gap:7px; }
+  nav.tabs button .n{ font-family:'JetBrains Mono', monospace; font-size:10px; background:rgba(250,247,240,0.12);
+    padding:1px 6px; border-radius:20px; }
+  nav.tabs button.active{ color:var(--chalk); border-bottom-color:var(--mango); }
   nav.tabs button.active .n{ background:var(--mango); color:var(--leaf-deep); font-weight:700; }
   nav.tabs button:hover{ color:var(--chalk); }
 
@@ -133,126 +60,79 @@
   .view.active{ display:block; }
   @keyframes fade{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;} }
 
-  h2.viewtitle{
-    font-family:'Fraunces', serif;
-    font-weight:800;
-    font-size:22px;
-    margin:0 0 4px;
-  }
-  p.viewsub{
-    font-family:'Space Grotesk', sans-serif;
-    color: rgba(31,42,30,0.62);
-    font-size:13.5px;
-    margin:0 0 22px;
-  }
+  h2.viewtitle{ font-family:'Fraunces', serif; font-weight:800; font-size:22px; margin:0 0 4px; }
+  p.viewsub{ font-family:'Space Grotesk', sans-serif; color: rgba(31,42,30,0.62); font-size:13.5px; margin:0 0 22px; }
 
-  /* ---------- CARDS / GRID ---------- */
   .grid{ display:grid; gap:18px; }
   .grid.two{ grid-template-columns: 1.15fr 0.85fr; }
   @media (max-width:880px){ .grid.two{ grid-template-columns:1fr; } }
 
-  .card{
-    background:var(--chalk);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:18px;
-  }
-  .card h3{
-    font-family:'Fraunces', serif;
-    font-size:16px;
-    margin:0 0 12px;
-    display:flex; align-items:center; gap:8px;
-  }
+  .card{ background:var(--chalk); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+  .card h3{ font-family:'Fraunces', serif; font-size:16px; margin:0 0 12px; display:flex; align-items:center; gap:8px; }
 
-  /* ---------- ORDER VIEW ---------- */
-  .office-select{
-    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;
-  }
-  .chip{
-    font-family:'Space Grotesk', sans-serif;
-    font-size:12.5px; font-weight:600;
-    padding:8px 13px;
-    border-radius:20px;
-    border:1.5px solid var(--line);
-    background:var(--chalk);
-    cursor:pointer;
-    color:var(--ink);
-  }
+  .type-toggle{ display:flex; gap:8px; margin-bottom:18px; }
+  .type-toggle button{ flex:1; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:13.5px;
+    padding:12px; border-radius:9px; border:1.5px solid var(--line); background:var(--chalk); cursor:pointer; color:var(--ink); }
+  .type-toggle button.active{ background:var(--leaf-deep); color:var(--chalk); border-color:var(--leaf-deep); }
+
+  .office-select{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .chip{ font-family:'Space Grotesk', sans-serif; font-size:12.5px; font-weight:600; padding:8px 13px; border-radius:20px;
+    border:1.5px solid var(--line); background:var(--chalk); cursor:pointer; color:var(--ink); }
   .chip.active{ background:var(--leaf); color:var(--chalk); border-color:var(--leaf); }
-
-  .add-location-row{
-    display:flex; gap:8px; margin-top:4px; margin-bottom:2px;
-  }
-  .add-location-row input{
-    flex:1; font-family:'Space Grotesk', sans-serif; font-size:12.5px;
-    padding:8px 11px; border:1.5px dashed var(--line); border-radius:20px; background:var(--paper);
-    color:var(--ink);
-  }
-  .add-location-row input:focus{ outline:2px solid var(--leaf); outline-offset:1px; }
-  .add-location-row button{
-    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:12.5px;
-    background:var(--leaf); color:var(--chalk); border:none; border-radius:20px;
-    padding:8px 16px; cursor:pointer; flex:none;
-  }
-  .add-location-row button:hover{ background:var(--leaf-deep); }
   .chip.custom{ border-style:dashed; }
   .chip .remove-x{ margin-left:6px; opacity:.6; font-weight:700; }
   .chip .remove-x:hover{ opacity:1; }
 
+  .add-location-row{ display:flex; gap:8px; margin-top:4px; margin-bottom:2px; }
+  .add-location-row input{ flex:1; font-family:'Space Grotesk', sans-serif; font-size:12.5px; padding:8px 11px;
+    border:1.5px dashed var(--line); border-radius:20px; background:var(--paper); color:var(--ink); }
+  .add-location-row input:focus{ outline:2px solid var(--leaf); outline-offset:1px; }
+  .add-location-row button{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:12.5px;
+    background:var(--leaf); color:var(--chalk); border:none; border-radius:20px; padding:8px 16px; cursor:pointer; flex:none; }
+  .add-location-row button:hover{ background:var(--leaf-deep); }
+
   .menu-section{ margin-bottom:16px; }
-  .menu-section .label{
-    font-family:'JetBrains Mono', monospace;
-    font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
-    color:var(--mango-deep); font-weight:700;
-    margin-bottom:8px;
-  }
-  .menu-item{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:10px 4px;
-    border-bottom:1px dashed var(--line);
-  }
+  .menu-section .label{ font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--mango-deep); font-weight:700; margin-bottom:8px; }
+  .menu-item{ padding:10px 4px; border-bottom:1px dashed var(--line); }
   .menu-item:last-child{ border-bottom:none; }
+  .mi-toprow{ display:flex; align-items:center; justify-content:space-between; }
   .mi-name{ font-weight:600; font-size:14px; }
   .mi-desc{ font-size:11.5px; color:rgba(31,42,30,0.55); margin-top:1px; }
+  .mi-cutlery{ font-family:'JetBrains Mono', monospace; font-size:10px; color:var(--mango-deep); margin-top:3px; }
   .mi-price{ font-family:'JetBrains Mono', monospace; font-size:12.5px; color:var(--leaf-deep); margin-right:14px; }
   .qtybtns{ display:flex; align-items:center; gap:8px; }
-  .qtybtns button{
-    width:26px; height:26px; border-radius:6px; border:1px solid var(--line);
-    background:var(--paper); font-weight:700; cursor:pointer; font-size:14px; line-height:1;
-  }
+  .qtybtns button{ width:26px; height:26px; border-radius:6px; border:1px solid var(--line); background:var(--paper);
+    font-weight:700; cursor:pointer; font-size:14px; line-height:1; }
   .qtybtns .qty{ font-family:'JetBrains Mono', monospace; min-width:14px; text-align:center; font-size:13px;}
+  .sugar-toggle{ margin-top:6px; font-size:11.5px; display:flex; align-items:center; gap:6px; color:rgba(31,42,30,0.65); }
+  .sugar-toggle input{ accent-color: var(--leaf); }
 
-  .ticket{
-    background:var(--chalk);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:18px;
-    position:relative;
-    background-image: repeating-linear-gradient(-6deg, transparent, transparent 100%);
-  }
-  .ticket::before, .ticket::after{
-    content:""; position:absolute; width:16px; height:16px; background:var(--paper);
-    border-radius:50%; top:50%; transform:translateY(-50%);
-  }
+  .custom-item-form{ display:flex; flex-direction:column; gap:8px; padding:12px; background:var(--paper);
+    border-radius:8px; margin-top:10px; border:1.5px dashed var(--line); }
+  .custom-item-form input[type=text], .custom-item-form input[type=number]{
+    font-family:'Space Grotesk',sans-serif; font-size:12.5px; padding:8px 10px;
+    border:1.5px solid var(--line); border-radius:7px; background:var(--chalk); color:var(--ink); width:100%; }
+  .custom-item-form input:focus{ outline:2px solid var(--leaf); outline-offset:1px; }
+  .custom-cutlery-check{ display:flex; flex-wrap:wrap; gap:10px; font-size:11.5px; color:rgba(31,42,30,0.65); }
+  .custom-cutlery-check label{ display:flex; align-items:center; gap:4px; cursor:pointer; }
+  .custom-cutlery-check input{ accent-color:var(--leaf); }
+  .custom-item-form button{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:12.5px;
+    background:var(--leaf); color:var(--chalk); border:none; border-radius:7px; padding:9px; cursor:pointer; }
+  .custom-item-form button:hover{ background:var(--leaf-deep); }
+  .mi-name .customtag{ font-size:10px; color:var(--mango-deep); font-weight:700; margin-left:6px; letter-spacing:.03em; }
+
+  .ticket{ background:var(--chalk); border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
   .ticket-row{ display:flex; justify-content:space-between; font-size:13px; padding:5px 0; }
   .ticket-row.total{ font-weight:700; border-top:1.5px dashed var(--line); margin-top:8px; padding-top:10px; font-size:15px; }
-  .ticket .setnum{
-    font-family:'JetBrains Mono', monospace;
-    background:var(--leaf-deep); color:var(--chalk);
-    display:inline-block; padding:3px 9px; border-radius:5px; font-size:11.5px; margin-top:10px;
-  }
-  .btn{
-    font-family:'Space Grotesk', sans-serif;
-    font-weight:700; font-size:13.5px;
-    background:var(--mango); color:var(--leaf-deep);
-    border:none; border-radius:8px; padding:11px 18px;
-    cursor:pointer; width:100%; margin-top:14px;
-    transition:transform .1s ease;
-  }
+  .cutlery-preview{ background:var(--paper); border-radius:7px; padding:9px 11px; font-size:11.5px; margin:10px 0;
+    color:rgba(31,42,30,0.7); font-family:'JetBrains Mono', monospace; }
+  .btn{ font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:13.5px; background:var(--mango); color:var(--leaf-deep);
+    border:none; border-radius:8px; padding:11px 18px; cursor:pointer; width:100%; margin-top:14px; transition:transform .1s ease; }
   .btn:hover{ background:var(--mango-deep); color:var(--chalk); }
   .btn:active{ transform:scale(0.98); }
   .btn.ghost{ background:transparent; border:1.5px solid var(--leaf); color:var(--leaf); width:auto; margin-top:0; padding:7px 13px; font-size:12px; }
-  .btn.small{ width:auto; padding:7px 13px; font-size:12px; }
+  .btn.small{ width:auto; padding:7px 13px; font-size:12px; margin-top:0; }
   .btn.rust{ background:var(--rust); color:var(--chalk); }
   .btn:disabled{ opacity:.4; cursor:not-allowed; }
   .btn.whatsapp{ background:#25D366; color:#0b3b1e; }
@@ -262,109 +142,86 @@
   .btn.printer:disabled{ opacity:.5; cursor:wait; }
 
   .phone-field{ margin-bottom:14px; }
-  .phone-field label{
-    font-family:'JetBrains Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
-    color: rgba(31,42,30,0.55); display:block; margin-bottom:5px;
-  }
-  .phone-field input{
-    width:100%; font-family:'Space Grotesk', sans-serif; font-size:13.5px;
-    padding:9px 11px; border:1.5px solid var(--line); border-radius:7px; background:var(--paper);
-    color:var(--ink);
-  }
+  .phone-field label{ font-family:'JetBrains Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
+    color: rgba(31,42,30,0.55); display:block; margin-bottom:5px; }
+  .phone-field input{ width:100%; font-family:'Space Grotesk', sans-serif; font-size:13.5px; padding:9px 11px;
+    border:1.5px solid var(--line); border-radius:7px; background:var(--paper); color:var(--ink); }
   .phone-field input:focus{ outline:2px solid var(--leaf); outline-offset:1px; }
 
-  .ticket-row.fee .free-tag{ color:var(--leaf-deep); font-weight:700; }
-  .ticket-row.fee .fee-amt{ color:var(--rust); font-weight:700; }
-
-  .receipt-panel{
-    background:var(--leaf-deep); color:var(--chalk); border-radius:var(--radius);
-    padding:18px; margin-top:16px;
-  }
+  .receipt-panel{ background:var(--leaf-deep); color:var(--chalk); border-radius:var(--radius); padding:18px; margin-top:16px; }
   .receipt-panel h4{ font-family:'Fraunces',serif; font-size:15px; margin:0 0 10px; display:flex; align-items:center; gap:7px; }
   .receipt-panel .rp-row{ display:flex; justify-content:space-between; font-size:12.5px; padding:4px 0; color:rgba(250,247,240,0.85); }
   .receipt-panel .rp-row b{ color:var(--chalk); }
-  .receipt-panel .rp-pay{
-    background:rgba(250,247,240,0.08); border-radius:7px; padding:10px 12px; margin:10px 0;
-    font-family:'JetBrains Mono', monospace; font-size:12px; line-height:1.7;
-  }
+  .receipt-panel .rp-pay{ background:rgba(250,247,240,0.08); border-radius:7px; padding:10px 12px; margin:10px 0;
+    font-family:'JetBrains Mono', monospace; font-size:12px; line-height:1.7; }
   .receipt-panel .rp-btns{ display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
   .receipt-panel .rp-btns .btn{ width:auto; flex:1; margin-top:0; min-width:140px; }
-  .receipt-panel .rp-note{
-    font-family:'JetBrains Mono', monospace; font-size:10px; color:rgba(250,247,240,0.5);
-    margin-top:10px; line-height:1.5;
-  }
+  .receipt-panel .rp-note{ font-family:'JetBrains Mono', monospace; font-size:10px; color:rgba(250,247,240,0.5); margin-top:10px; line-height:1.5; }
 
-  /* ---------- DISPATCH VIEW ---------- */
   .runbar{ display:flex; gap:10px; margin-bottom:18px; flex-wrap:wrap; }
-  .board{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px; }
+  .board{ display:grid; grid-template-columns:repeat(auto-fill,minmax(310px,1fr)); gap:16px; }
   .office-col{ background:var(--chalk); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-  .office-col .oc-head{
-    background:var(--leaf-deep); color:var(--chalk); padding:11px 14px;
-    display:flex; justify-content:space-between; align-items:center;
-    font-family:'Fraunces',serif; font-weight:700; font-size:14.5px;
-  }
+  .office-col .oc-head{ background:var(--leaf-deep); color:var(--chalk); padding:11px 14px; display:flex;
+    justify-content:space-between; align-items:center; font-family:'Fraunces',serif; font-weight:700; font-size:14.5px; }
   .oc-head .cnt{ font-family:'JetBrains Mono', monospace; font-size:11px; background:rgba(250,247,240,0.15); padding:2px 8px; border-radius:20px; }
+  .oc-head .typebadge{ font-family:'JetBrains Mono', monospace; font-size:9px; background:rgba(224,147,44,0.25); color:var(--mango);
+    padding:2px 7px; border-radius:20px; margin-left:6px; text-transform:uppercase; letter-spacing:.04em; }
   .order-card{ padding:12px 14px; border-bottom:1px solid var(--line); }
   .order-card:last-child{ border-bottom:none; }
   .oc-top{ display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px; }
   .oc-id{ font-family:'JetBrains Mono', monospace; font-size:11px; color:rgba(31,42,30,0.5); }
-  .status-pill{
-    font-family:'JetBrains Mono', monospace; font-size:10px; font-weight:700;
-    padding:3px 8px; border-radius:20px; text-transform:uppercase; letter-spacing:.03em;
-  }
+  .status-pill{ font-family:'JetBrains Mono', monospace; font-size:10px; font-weight:700; padding:3px 8px; border-radius:20px;
+    text-transform:uppercase; letter-spacing:.03em; }
   .status-pending{ background:#F1D9A5; color:#7A5210; }
-  .status-delivered{ background:#CDE0C8; color:var(--leaf-deep); }
-  .status-collected{ background:rgba(31,42,30,0.08); color:rgba(31,42,30,0.45); }
-  .oc-items{ font-size:13px; margin-bottom:8px; line-height:1.5;}
-  .oc-actions{ display:flex; gap:8px; }
-  .oc-set{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--mango-deep); font-weight:700; }
+  .status-active{ background:#CDE0C8; color:var(--leaf-deep); }
+  .status-done{ background:rgba(31,42,30,0.08); color:rgba(31,42,30,0.45); }
+  .oc-items{ font-size:13px; margin-bottom:6px; line-height:1.5;}
+  .oc-cutlery{ font-family:'JetBrains Mono', monospace; font-size:11px; color:var(--mango-deep); margin-bottom:8px; }
+  .oc-actions{ display:flex; gap:8px; flex-wrap:wrap; }
+  .checklist{ background:var(--paper); border-radius:8px; padding:10px 12px; margin:8px 0; }
+  .checklist .cl-row{ display:flex; align-items:center; gap:8px; font-size:12.5px; padding:3px 0; }
+  .checklist .cl-row input{ accent-color:var(--leaf); }
+  .checklist .cl-title{ font-family:'JetBrains Mono', monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em;
+    color:rgba(31,42,30,0.5); margin-bottom:6px; }
+  .overdue-tag{ color:var(--rust); font-weight:700; font-size:11px; margin-left:6px; }
 
-  /* ---------- CUTLERY VIEW ---------- */
-  .stat-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:20px; }
-  .stat{ background:var(--chalk); border:1px solid var(--line); border-radius:var(--radius); padding:16px; }
-  .stat .num{ font-family:'Fraunces',serif; font-weight:900; font-size:30px; line-height:1; }
+  .stat-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:20px; }
+  .stat{ background:var(--chalk); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; }
+  .stat .num{ font-family:'Fraunces',serif; font-weight:900; font-size:26px; line-height:1; }
   .stat .num.rust{ color:var(--rust); }
   .stat .num.leaf{ color:var(--leaf); }
-  .stat .lbl{ font-family:'JetBrains Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:rgba(31,42,30,0.55); margin-top:4px; }
+  .stat .lbl{ font-family:'JetBrains Mono', monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em;
+    color:rgba(31,42,30,0.55); margin-top:4px; }
 
-  table.sets{ width:100%; border-collapse:collapse; background:var(--chalk); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; }
-  table.sets th{
-    font-family:'JetBrains Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
-    text-align:left; padding:11px 14px; background:var(--leaf-deep); color:var(--chalk); font-weight:600;
-  }
-  table.sets td{ padding:11px 14px; font-size:13px; border-bottom:1px solid var(--line); }
+  .inv-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:10px; margin-bottom:22px; }
+  .inv-tile{ background:var(--chalk); border:1px solid var(--line); border-radius:8px; padding:11px 13px; }
+  .inv-tile .it-name{ font-family:'JetBrains Mono', monospace; font-size:10px; text-transform:uppercase; letter-spacing:.05em; color:rgba(31,42,30,0.5); }
+  .inv-tile .it-nums{ font-family:'Fraunces',serif; font-weight:800; font-size:19px; margin-top:3px; }
+  .inv-tile .it-nums span{ font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:400; color:rgba(31,42,30,0.5); }
+
+  .subhead{ font-family:'Fraunces',serif; font-weight:700; font-size:15.5px; margin:22px 0 12px; }
+
+  table.sets{ width:100%; border-collapse:collapse; background:var(--chalk); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; margin-bottom:8px;}
+  table.sets th{ font-family:'JetBrains Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.05em;
+    text-align:left; padding:11px 14px; background:var(--leaf-deep); color:var(--chalk); font-weight:600; }
+  table.sets td{ padding:11px 14px; font-size:13px; border-bottom:1px solid var(--line); vertical-align:top; }
   table.sets tr:last-child td{ border-bottom:none; }
-  .setbadge{
-    display:inline-flex; align-items:center; justify-content:center;
-    width:30px; height:30px; border-radius:6px; background:var(--paper);
-    font-family:'JetBrains Mono', monospace; font-weight:700; font-size:12px; border:1.5px solid var(--line);
-  }
   .overdue-row{ background: rgba(178,58,46,0.06); }
-  .overdue-tag{ color:var(--rust); font-weight:700; font-size:11.5px; }
 
-  /* ---------- REPORTS ---------- */
-  .rep-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-bottom:20px; }
+  .rep-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-bottom:20px; }
   .barlist .bl-row{ display:flex; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px; }
   .barlist .bl-label{ width:130px; flex:none; font-weight:600; }
   .barlist .bar-track{ flex:1; height:9px; background:var(--paper); border-radius:20px; overflow:hidden; }
   .barlist .bar-fill{ height:100%; background:var(--mango); border-radius:20px; }
   .barlist .bl-val{ font-family:'JetBrains Mono', monospace; font-size:11.5px; width:60px; text-align:right; flex:none; }
 
-  .toast{
-    position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(100px);
-    background:var(--leaf-deep); color:var(--chalk); padding:12px 20px; border-radius:8px;
-    font-size:13px; font-weight:600; box-shadow:var(--shadow); z-index:50;
-    transition: transform .3s cubic-bezier(.2,.9,.3,1.3);
-    border-left:4px solid var(--mango);
-  }
+  .toast{ position:fixed; bottom:22px; left:50%; transform:translateX(-50%) translateY(100px); background:var(--leaf-deep);
+    color:var(--chalk); padding:12px 20px; border-radius:8px; font-size:13px; font-weight:600; box-shadow:var(--shadow); z-index:50;
+    transition: transform .3s cubic-bezier(.2,.9,.3,1.3); border-left:4px solid var(--mango); max-width:80vw;}
   .toast.show{ transform:translateX(-50%) translateY(0); }
 
   .empty{ padding:30px 14px; text-align:center; color:rgba(31,42,30,0.45); font-size:13px; }
-
-  footer.note{
-    padding:16px 28px 30px; font-family:'JetBrains Mono', monospace; font-size:11px;
-    color:rgba(31,42,30,0.4); text-align:center;
-  }
+  footer.note{ padding:16px 28px 30px; font-family:'JetBrains Mono', monospace; font-size:11px; color:rgba(31,42,30,0.4); text-align:center; }
 </style>
 </head>
 <body>
@@ -376,10 +233,12 @@
         <span class="mark">DS</span>
         <div>
           <h1>Duos Signature Kitchen</h1>
-          <div class="tagline">Location delivery &amp; cutlery tracker · Chuka Town · Orders: 0702 460 690</div>
+          <div class="tagline">Ushirika Plaza, Chuka Town · Orders: 0703 822 156</div>
         </div>
       </div>
-      <div class="clock">Today · <b id="clockText">—</b></div>
+      <div class="clock">Today · <b id="clockText">—</b>
+        <span class="resetlink" id="resetDataLink">Reset saved data</span>
+      </div>
     </div>
   </header>
 
@@ -394,13 +253,18 @@
 
     <!-- ============= ORDER VIEW ============= -->
     <section class="view active" id="view-order">
-      <h2 class="viewtitle">Order breakfast or lunch to your location</h2>
-      <p class="viewsub">Pick your location, choose items from today's menu, and confirm — no phone call needed.</p>
+      <h2 class="viewtitle">Place an order</h2>
+      <p class="viewsub">Dining in, or delivering to an office or business in town — either way, cutlery is tracked per item, not as a generic set.</p>
 
       <div class="grid two">
         <div>
           <div class="card">
-            <h3>1 · Delivery location</h3>
+            <h3>1 · Order type</h3>
+            <div class="type-toggle">
+              <button id="typeDeliveryBtn" class="active">🚴 Delivery</button>
+              <button id="typeDineinBtn">🍽️ Dine-in</button>
+            </div>
+            <div id="locationLabel" style="font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:rgba(31,42,30,0.55); margin-bottom:8px;">Delivery location</div>
             <div class="office-select" id="officeSelect"></div>
             <div class="add-location-row">
               <input type="text" id="newLocationInput" placeholder="Add a new location, e.g. Amani Butchery">
@@ -420,17 +284,18 @@
             <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:rgba(31,42,30,0.5); margin-bottom:10px;" id="ticketOffice">No location selected</div>
 
             <div class="phone-field">
-              <label for="customerPhone">Customer WhatsApp number</label>
-              <input type="tel" id="customerPhone" placeholder="07XX XXX XXX" value="0702 460 690">
+              <label for="customerPhone">Customer WhatsApp number (optional)</label>
+              <input type="tel" id="customerPhone" placeholder="07XX XXX XXX" value="0703 822 156">
             </div>
 
             <div id="ticketItems"><div class="empty">Your cart is empty</div></div>
+            <div id="cutleryPreviewWrap"></div>
             <div class="ticket-row"><span>Subtotal</span><span id="ticketSubtotal">KES 0</span></div>
-            <div class="ticket-row fee"><span>Delivery</span><span id="ticketFee">—</span></div>
-            <div class="ticket-row"><span>Estimated delivery time</span><span id="ticketEta">—</span></div>
+            <div class="ticket-row fee" id="ticketFeeRow"><span>Delivery</span><span id="ticketFee">—</span></div>
+            <div class="ticket-row" id="ticketEtaRow"><span>Estimated delivery time</span><span id="ticketEta">—</span></div>
             <div class="ticket-row total"><span>Total to pay</span><span id="ticketTotal">KES 0</span></div>
             <button class="btn" id="placeOrderBtn" disabled>Confirm order</button>
-            <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:rgba(31,42,30,0.45); text-align:center; margin-top:10px;">Questions? Call/WhatsApp 0702 460 690</div>
+            <div style="font-family:'JetBrains Mono',monospace; font-size:10.5px; color:rgba(31,42,30,0.45); text-align:center; margin-top:10px;">Questions? Call/WhatsApp 0703 822 156</div>
 
             <div id="receiptPanel"></div>
           </div>
@@ -441,9 +306,9 @@
     <!-- ============= DISPATCH VIEW ============= -->
     <section class="view" id="view-dispatch">
       <h2 class="viewtitle">Kitchen &amp; dispatch board</h2>
-      <p class="viewsub">Orders grouped by delivery location. Mark delivered when the waiter drops off the meal + numbered cutlery set, and collected on the evening run.</p>
+      <p class="viewsub">Delivery orders go pending → delivered → collected. Dine-in orders go pending → served → cleared. Each card lists exactly which cutlery this order needs.</p>
       <div class="runbar">
-        <button class="btn ghost small" id="deliverAllBtn">Mark all pending as delivered</button>
+        <button class="btn ghost small" id="deliverAllBtn">Progress all pending orders</button>
         <button class="btn ghost small" id="seedOrdersBtn">+ Simulate new orders</button>
       </div>
       <div class="board" id="dispatchBoard"></div>
@@ -451,22 +316,24 @@
 
     <!-- ============= CUTLERY VIEW ============= -->
     <section class="view" id="view-cutlery">
-      <h2 class="viewtitle">Cutlery set tracker</h2>
-      <p class="viewsub">Every delivery goes out with a numbered set. Sets out longer than 5 hours are flagged so nothing quietly disappears.</p>
+      <h2 class="viewtitle">Cutlery &amp; tableware tracker</h2>
+      <p class="viewsub">Stock is tracked per item type — mugs, saucers, plates, forks, spoons, knives — not as generic numbered sets, so a missing fork shows up even if everything else came back.</p>
+
+      <div class="inv-grid" id="invGrid"></div>
 
       <div class="stat-row">
-        <div class="stat"><div class="num leaf" id="statInKitchen">0</div><div class="lbl">In kitchen</div></div>
-        <div class="stat"><div class="num" id="statOut">0</div><div class="lbl">Out at locations</div></div>
-        <div class="stat"><div class="num rust" id="statOverdue">0</div><div class="lbl">Overdue (5h+)</div></div>
-        <div class="stat"><div class="num" id="statTotalSets">30</div><div class="lbl">Total sets owned</div></div>
+        <div class="stat"><div class="num rust" id="statLostToday">0</div><div class="lbl">Items lost today</div></div>
+        <div class="stat"><div class="num leaf" id="statOutDelivery">0</div><div class="lbl">Deliveries out</div></div>
+        <div class="stat"><div class="num leaf" id="statTablesOccupied">0</div><div class="lbl">Tables occupied</div></div>
       </div>
 
-      <table class="sets">
-        <thead>
-          <tr><th>Set</th><th>Status</th><th>Location</th><th>Out since</th><th>Order</th><th></th></tr>
-        </thead>
-        <tbody id="setsBody"></tbody>
-      </table>
+      <div class="subhead">Out for delivery</div>
+      <table class="sets"><thead><tr><th>Order</th><th>Location</th><th>Cutlery out</th><th>Since</th><th></th></tr></thead>
+        <tbody id="deliveryOutBody"></tbody></table>
+
+      <div class="subhead">Occupied tables</div>
+      <table class="sets"><thead><tr><th>Order</th><th>Table</th><th>Cutlery in use</th><th>Since</th><th></th></tr></thead>
+        <tbody id="tablesOutBody"></tbody></table>
     </section>
 
     <!-- ============= REPORTS VIEW ============= -->
@@ -477,8 +344,8 @@
       <div class="rep-grid">
         <div class="stat"><div class="num leaf" id="repRevenue">KES 0</div><div class="lbl">Revenue today</div></div>
         <div class="stat"><div class="num" id="repOrders">0</div><div class="lbl">Orders today</div></div>
-        <div class="stat"><div class="num rust" id="repOutstanding">0</div><div class="lbl">Cutlery not returned</div></div>
-        <div class="stat"><div class="num leaf" id="repTopOffice">—</div><div class="lbl">Busiest location</div></div>
+        <div class="stat"><div class="num" id="repDinein">0</div><div class="lbl">Dine-in today</div></div>
+        <div class="stat"><div class="num rust" id="repLost">0</div><div class="lbl">Items lost today</div></div>
       </div>
 
       <div class="grid two">
@@ -495,77 +362,136 @@
 
   </main>
 
-  <footer class="note">Prototype for Duos Signature Kitchen · call/WhatsApp 0702 460 690 for testing · demo data resets on reload · install &amp; printer features need this to be hosted over HTTPS (e.g. Netlify), not opened as a local file</footer>
+  <footer class="note">Prototype for Duos Signature Kitchen · call/WhatsApp 0703 822 156 for testing · data is saved in this browser · install &amp; printer features need this hosted over HTTPS (e.g. Netlify), not opened as a local file</footer>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-/* ---------------- DATA ---------------- */
-const OFFICES = [
+/* ==================================================================
+   DATA
+   ================================================================== */
+const DEFAULT_OFFICES = [
   "Chuka County Offices","KRA Chuka","Huduma Centre Chuka","Co-op Bank Chuka",
   "Chuka University Admin Block","Tharaka-Nithi Law Courts","Chuka Sub-County Hospital HQ",
   "Neema Beauty Salon","Sharp Cuts Kinyozi","Chuka Hardware Centre","Focus Photo Studio",
   "Trendy Look Boutique","Fresh Fold Laundry","Milele Wines & Spirits","Chuka Agrovet",
-  "Prime Electronics","Bidii Stationery & Cyber"
+  "Bidii Stationery & Cyber"
 ];
+const DEFAULT_TABLES = ["Table 1","Table 2","Table 3","Table 4","Table 5","Table 6","Table 7","Table 8"];
 
+// requires: tableware item -> qty needed. sugarOptional: spoon is dropped if "no sugar" is ticked.
 const MENU = {
   "Breakfast": [
-    {id:"mandazi", name:"Mandazi (3 pcs)", desc:"Fresh, lightly sweet", price:60},
-    {id:"chapati", name:"Chapati (2 pcs)", desc:"Soft, pan-fried", price:80},
-    {id:"tea", name:"Kenyan Tea", desc:"Milk tea, thermos-hot", price:40},
-    {id:"eggs", name:"Boiled Eggs (2)", desc:"With kachumbari", price:70},
-    {id:"porridge", name:"Millet Porridge", desc:"No added sugar option", price:50},
+    {id:"mandazi", name:"Mandazi (3 pcs)", desc:"Fresh, lightly sweet", price:60, requires:{plate:1}},
+    {id:"chapati", name:"Chapati (2 pcs)", desc:"Soft, pan-fried", price:80, requires:{plate:1}},
+    {id:"omelette", name:"Omelette", desc:"Two eggs, onion & tomato", price:120, requires:{plate:1, fork:1}},
+    {id:"eggs", name:"Boiled Eggs (2)", desc:"With kachumbari", price:70, requires:{plate:1, fork:1}},
+    {id:"porridge", name:"Millet Porridge", desc:"No added sugar option", price:50, requires:{mug:1, spoon:1}},
+    {id:"tea", name:"Kenyan Tea", desc:"Milk tea, thermos-hot", price:40, requires:{mug:1, saucer:1, spoon:1}, sugarOptional:true},
+    {id:"coffee", name:"Black Coffee", desc:"Fresh brewed", price:60, requires:{mug:1, saucer:1, spoon:1}, sugarOptional:true},
   ],
   "Lunch": [
-    {id:"githeri", name:"Githeri Special", desc:"Maize, beans, veg, avocado", price:150},
-    {id:"pilau", name:"Beef Pilau", desc:"With kachumbari", price:220},
-    {id:"beans", name:"Beans &amp; Chapati", desc:"2 chapati + beans stew", price:170},
-    {id:"chicken", name:"Chicken Stew &amp; Ugali", desc:"Half chicken portion", price:280},
-    {id:"fish", name:"Tilapia &amp; Ugali", desc:"Fried, with greens", price:300},
-    {id:"greens", name:"Sukuma &amp; Rice", desc:"Vegetarian", price:130},
+    {id:"githeri", name:"Githeri Special", desc:"Maize, beans, veg, avocado", price:150, requires:{plate:1, fork:1, spoon:1}},
+    {id:"pilau", name:"Beef Pilau", desc:"With kachumbari", price:220, requires:{plate:1, fork:1}},
+    {id:"beans", name:"Beans & Chapati", desc:"2 chapati + beans stew", price:170, requires:{plate:1, spoon:1}},
+    {id:"chicken", name:"Chicken Stew & Ugali", desc:"Half chicken portion", price:280, requires:{plate:1, fork:1, knife:1}},
+    {id:"fish", name:"Tilapia & Ugali", desc:"Fried, with greens", price:300, requires:{plate:1, fork:1, knife:1}},
+    {id:"greens", name:"Sukuma & Rice", desc:"Vegetarian", price:130, requires:{plate:1, spoon:1}},
   ]
 };
 
-const NAMES = ["Wanjiru","Kimani","Mutuku","Njeri","Kariuki","Achieng","Otieno","Mueni","Kagendo","Muriithi"];
+const TABLEWARE_ORDER = ["mug","saucer","plate","fork","spoon","knife"];
+const TABLEWARE_LABELS = {mug:"Mug", saucer:"Saucer", plate:"Plate", fork:"Fork", spoon:"Spoon", knife:"Knife"};
+const TABLEWARE_STOCK_DEFAULT = {mug:40, saucer:40, plate:35, fork:35, spoon:35, knife:15};
 
-const PAYBILL_NUMBER = "400200";     // demo placeholder — swap for real Daraja paybill
+const NAMES = ["Wanjiru","Kimani","Mutuku","Njeri","Kariuki","Achieng","Otieno","Mueni","Kagendo","Muriithi"];
+const PAYBILL_NUMBER = "507900";     // Duos Signature Kitchen paybill
+const PAYBILL_ACCOUNT = "9010590";   // fixed account number for the paybill
 const BASE_ETA_MIN = 20;
 const ETA_PER_QUEUED_ORDER = 4;
 const MAX_ETA_MIN = 55;
+const OVERDUE_MIN = 300; // 5 sim-hours before a delivery is flagged overdue
 
-let state = {
-  cart: {}, // itemId -> qty
-  selectedOffice: null,
-  locations: [...OFFICES],
-  customLocations: new Set(), // names added via the UI, removable
-  orders: [], // {id, office, items:[{name,qty,price}], total, status, setNum, deliveredAt, orderedAt, customer}
-  sets: [], // {num, status:'kitchen'|'out', office, outSince, orderId}
-  orderSeq: 1,
-};
+function allMenuItems(){ return [...MENU.Breakfast, ...MENU.Lunch]; }
+function menuItemById(id){
+  if(String(id).startsWith('custom-')) return state.customItemDefs[id];
+  return allMenuItems().find(i=>i.id===id);
+}
 
-const TOTAL_SETS = 30;
-for(let i=1;i<=TOTAL_SETS;i++){ state.sets.push({num:i, status:'kitchen', office:null, outSince:null, orderId:null}); }
+/* ==================================================================
+   PERSISTENT STATE (localStorage)
+   ================================================================== */
+const STORAGE_KEY = 'duosConnect_state_v1';
 
-/* ---------------- CLOCK (simulated cafe time) ---------------- */
-let simMinutes = 9*60; // start at 9:00am
+function defaultState(){
+  return {
+    orderType: 'delivery',           // 'delivery' | 'dinein'
+    cart: {},                        // itemId -> {qty, noSugar}
+    selectedOffice: null,
+    selectedTable: null,
+    locations: [...DEFAULT_OFFICES],
+    customLocations: [],
+    tables: [...DEFAULT_TABLES],
+    customTables: [],
+    orders: [],                      // see order shape below
+    customItemDefs: {},              // id -> {id, name, price, requires, custom:true}
+    inventoryStock: {...TABLEWARE_STOCK_DEFAULT},
+    lostLog: [],                     // {date, orderId, type, item, qty}
+    orderSeq: 1,
+  };
+}
+
+let state = defaultState();
+let openChecklists = new Set(); // order ids currently showing the return/breakage checklist — not persisted
+
+function saveState(){
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }catch(err){ console.warn('Could not save state locally:', err); }
+}
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const parsed = JSON.parse(raw);
+    state = { ...defaultState(), ...parsed };
+  }catch(err){ console.warn('Could not load saved state, starting fresh:', err); }
+}
+
+loadState();
+
+document.getElementById('resetDataLink').addEventListener('click', ()=>{
+  if(confirm('Clear all saved orders and locations from this browser?')){
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+});
+
+/* ==================================================================
+   CLOCK (simulated cafe time, for demo-speed overdue flags)
+   ================================================================== */
+let simMinutes = 9*60;
 function fmtTime(mins){
   let h = Math.floor(mins/60)%24, m = Math.floor(mins%60);
   const ampm = h>=12 ? 'PM':'AM';
   let h12 = h%12; if(h12===0) h12=12;
   return `${h12}:${String(m).padStart(2,'0')} ${ampm}`;
 }
-function tickClock(){
-  simMinutes += 6; // 6 sim-minutes per real second-ish tick
+function todayDateStr(){
+  return new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+}
+setInterval(()=>{
+  simMinutes += 6;
   document.getElementById('clockText').textContent = fmtTime(simMinutes);
   refreshCutleryView();
-  refreshDispatchOverdueVisuals();
-}
-setInterval(tickClock, 1000);
+}, 1000);
 document.getElementById('clockText').textContent = fmtTime(simMinutes);
 
-/* ---------------- TOAST ---------------- */
+/* ==================================================================
+   TOAST
+   ================================================================== */
 function toast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -574,7 +500,40 @@ function toast(msg){
   t._h = setTimeout(()=>t.classList.remove('show'), 2600);
 }
 
-/* ---------------- TABS ---------------- */
+/* ==================================================================
+   TABLEWARE / MANIFEST HELPERS
+   ================================================================== */
+function computeManifest(items){
+  // items: [{id, qty, noSugar}]
+  const manifest = {};
+  items.forEach(entry=>{
+    const item = menuItemById(entry.id);
+    if(!item || !item.requires) return;
+    const req = {...item.requires};
+    if(item.sugarOptional && entry.noSugar) delete req.spoon;
+    Object.entries(req).forEach(([k,v])=>{ manifest[k] = (manifest[k]||0) + v*entry.qty; });
+  });
+  return manifest;
+}
+
+function formatManifest(manifest){
+  const parts = TABLEWARE_ORDER.filter(k=>manifest[k]).map(k=>`${manifest[k]} ${TABLEWARE_LABELS[k]}${manifest[k]>1?'s':''}`);
+  return parts.length ? parts.join(', ') : 'No cutlery required';
+}
+
+function inventoryOutTotals(){
+  // Sum manifests across every order not yet closed (collected/cleared)
+  const out = {};
+  state.orders.forEach(o=>{
+    if(o.status==='collected' || o.status==='cleared') return;
+    Object.entries(o.manifest||{}).forEach(([k,v])=>{ out[k]=(out[k]||0)+v; });
+  });
+  return out;
+}
+
+/* ==================================================================
+   TABS
+   ================================================================== */
 document.querySelectorAll('.tab-btn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
@@ -587,18 +546,51 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
   });
 });
 
-/* ---------------- ORDER VIEW ---------------- */
+/* ==================================================================
+   ORDER TYPE TOGGLE
+   ================================================================== */
+document.getElementById('typeDeliveryBtn').addEventListener('click', ()=>setOrderType('delivery'));
+document.getElementById('typeDineinBtn').addEventListener('click', ()=>setOrderType('dinein'));
+
+function setOrderType(type){
+  state.orderType = type;
+  document.getElementById('typeDeliveryBtn').classList.toggle('active', type==='delivery');
+  document.getElementById('typeDineinBtn').classList.toggle('active', type==='dinein');
+  document.getElementById('locationLabel').textContent = type==='delivery' ? 'Delivery location' : 'Table';
+  document.getElementById('newLocationInput').placeholder = type==='delivery'
+    ? 'Add a new location, e.g. Amani Butchery' : 'Add a new table, e.g. Table 9';
+  document.getElementById('ticketFeeRow').style.display = type==='delivery' ? 'flex' : 'none';
+  document.getElementById('ticketEtaRow').style.display = type==='delivery' ? 'flex' : 'none';
+  renderOfficeSelect();
+  renderTicket();
+  saveState();
+}
+
+/* ==================================================================
+   LOCATION / TABLE SELECT (shared component)
+   ================================================================== */
+function currentListAndSelection(){
+  if(state.orderType==='delivery'){
+    return { list: state.locations, customs: state.customLocations, selected: state.selectedOffice, setter:'selectedOffice' };
+  }
+  return { list: state.tables, customs: state.customTables, selected: state.selectedTable, setter:'selectedTable' };
+}
+
 function renderOfficeSelect(){
   const wrap = document.getElementById('officeSelect');
   wrap.innerHTML = '';
-  state.locations.forEach(o=>{
-    const isCustom = state.customLocations.has(o);
+  const { list, customs, selected, setter } = currentListAndSelection();
+  list.forEach(o=>{
+    const isCustom = customs.includes(o);
     const c = document.createElement('div');
-    c.className = 'chip' + (state.selectedOffice===o ? ' active':'') + (isCustom ? ' custom':'');
-    c.innerHTML = isCustom ? `${o}<span class="remove-x" data-remove="${o}" title="Remove this location">✕</span>` : o;
+    c.className = 'chip' + (selected===o ? ' active':'') + (isCustom ? ' custom':'');
+    c.innerHTML = isCustom ? `${o}<span class="remove-x" data-remove="${o}" title="Remove">✕</span>` : o;
     c.addEventListener('click', (e)=>{
-      if(e.target.dataset.remove) return; // handled separately
-      state.selectedOffice = o; renderOfficeSelect(); renderTicket();
+      if(e.target.dataset.remove) return;
+      state[setter] = o;
+      renderOfficeSelect();
+      renderTicket();
+      saveState();
     });
     wrap.appendChild(c);
   });
@@ -606,12 +598,19 @@ function renderOfficeSelect(){
     x.addEventListener('click', (e)=>{
       e.stopPropagation();
       const name = x.dataset.remove;
-      state.locations = state.locations.filter(l=>l!==name);
-      state.customLocations.delete(name);
-      if(state.selectedOffice===name) state.selectedOffice = null;
+      if(state.orderType==='delivery'){
+        state.locations = state.locations.filter(l=>l!==name);
+        state.customLocations = state.customLocations.filter(l=>l!==name);
+        if(state.selectedOffice===name) state.selectedOffice = null;
+      } else {
+        state.tables = state.tables.filter(l=>l!==name);
+        state.customTables = state.customTables.filter(l=>l!==name);
+        if(state.selectedTable===name) state.selectedTable = null;
+      }
       renderOfficeSelect();
       renderTicket();
-      toast(`Removed "${name}" from the location list`);
+      saveState();
+      toast(`Removed "${name}"`);
     });
   });
 }
@@ -623,15 +622,99 @@ function addNewLocation(){
   const input = document.getElementById('newLocationInput');
   const name = input.value.trim();
   if(!name) return;
-  const exists = state.locations.some(l=>l.toLowerCase()===name.toLowerCase());
-  if(exists){ toast(`"${name}" is already on the list`); return; }
-  state.locations.push(name);
-  state.customLocations.add(name);
-  state.selectedOffice = name;
+  if(state.orderType==='delivery'){
+    if(state.locations.some(l=>l.toLowerCase()===name.toLowerCase())){ toast(`"${name}" is already on the list`); return; }
+    state.locations.push(name);
+    state.customLocations.push(name);
+    state.selectedOffice = name;
+  } else {
+    if(state.tables.some(l=>l.toLowerCase()===name.toLowerCase())){ toast(`"${name}" is already on the list`); return; }
+    state.tables.push(name);
+    state.customTables.push(name);
+    state.selectedTable = name;
+  }
   input.value = '';
   renderOfficeSelect();
   renderTicket();
-  toast(`Added "${name}" as a delivery location`);
+  saveState();
+  toast(`Added "${name}"`);
+}
+
+/* ==================================================================
+   MENU + CART
+   ================================================================== */
+function renderCustomSectionHtml(){
+  const activeCustom = Object.entries(state.cart).filter(([id])=>id.startsWith('custom-'));
+  const rowsHtml = activeCustom.map(([id,entry])=>{
+    const def = state.customItemDefs[id];
+    if(!def) return '';
+    return `
+      <div class="menu-item">
+        <div class="mi-toprow">
+          <div>
+            <div class="mi-name">${def.name}<span class="customtag">CUSTOM</span></div>
+            <div class="mi-cutlery">🍽 ${formatManifest(def.requires)}</div>
+          </div>
+          <div style="display:flex; align-items:center;">
+            <span class="mi-price">KES ${def.price}</span>
+            <div class="qtybtns">
+              <button data-action="minus" data-id="${id}">−</button>
+              <span class="qty">${entry.qty}</span>
+              <button data-action="plus" data-id="${id}">+</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="menu-section">
+      <div class="label">Custom / off-menu item</div>
+      ${rowsHtml}
+      <div class="custom-item-form">
+        <input type="text" id="customItemName" placeholder="Item name, e.g. Extra ugali or Fruit plate">
+        <input type="number" id="customItemPrice" placeholder="Price (KES)" min="0">
+        <div class="custom-cutlery-check">
+          ${TABLEWARE_ORDER.map(t=>`<label><input type="checkbox" id="customReq-${t}"> ${TABLEWARE_LABELS[t]}</label>`).join('')}
+        </div>
+        <button id="addCustomItemBtn" type="button">+ Add custom item to order</button>
+      </div>
+    </div>`;
+}
+
+function addCustomItem(){
+  const nameInput = document.getElementById('customItemName');
+  const priceInput = document.getElementById('customItemPrice');
+  const name = nameInput.value.trim();
+  const price = parseInt(priceInput.value, 10);
+  if(!name){ toast('Enter a name for the item'); return; }
+  if(!price || price<=0){ toast('Enter a valid price'); return; }
+
+  const requires = {};
+  TABLEWARE_ORDER.forEach(t=>{
+    const chk = document.getElementById(`customReq-${t}`);
+    if(chk && chk.checked) requires[t] = 1;
+  });
+
+  let id = Object.keys(state.customItemDefs).find(existingId=>{
+    const d = state.customItemDefs[existingId];
+    return d.name.toLowerCase()===name.toLowerCase() && d.price===price && JSON.stringify(d.requires)===JSON.stringify(requires);
+  });
+  if(!id){
+    id = 'custom-' + Date.now() + '-' + Math.floor(Math.random()*1000);
+    state.customItemDefs[id] = { id, name, price, requires, custom:true };
+  }
+  const cur = state.cart[id] || {qty:0, noSugar:false};
+  cur.qty += 1;
+  state.cart[id] = cur;
+
+  nameInput.value = ''; priceInput.value = '';
+  TABLEWARE_ORDER.forEach(t=>{ const chk=document.getElementById(`customReq-${t}`); if(chk) chk.checked=false; });
+
+  renderMenu();
+  renderTicket();
+  saveState();
+  toast(`Added "${name}" — KES ${price}`);
 }
 
 function renderMenu(){
@@ -642,44 +725,66 @@ function renderMenu(){
     s.className = 'menu-section';
     s.innerHTML = `<div class="label">${section}</div>`;
     items.forEach(item=>{
-      const qty = state.cart[item.id] || 0;
+      const entry = state.cart[item.id];
+      const qty = entry ? entry.qty : 0;
+      const noSugar = entry ? entry.noSugar : false;
+      const cutleryStr = formatManifest(item.requires);
       const row = document.createElement('div');
       row.className = 'menu-item';
       row.innerHTML = `
-        <div>
-          <div class="mi-name">${item.name}</div>
-          <div class="mi-desc">${item.desc}</div>
-        </div>
-        <div style="display:flex; align-items:center;">
-          <span class="mi-price">KES ${item.price}</span>
-          <div class="qtybtns">
-            <button data-action="minus" data-id="${item.id}">−</button>
-            <span class="qty">${qty}</span>
-            <button data-action="plus" data-id="${item.id}">+</button>
+        <div class="mi-toprow">
+          <div>
+            <div class="mi-name">${item.name}</div>
+            <div class="mi-desc">${item.desc}</div>
+            <div class="mi-cutlery">🍽 ${cutleryStr}</div>
           </div>
-        </div>`;
+          <div style="display:flex; align-items:center;">
+            <span class="mi-price">KES ${item.price}</span>
+            <div class="qtybtns">
+              <button data-action="minus" data-id="${item.id}">−</button>
+              <span class="qty">${qty}</span>
+              <button data-action="plus" data-id="${item.id}">+</button>
+            </div>
+          </div>
+        </div>
+        ${item.sugarOptional && qty>0 ? `
+          <label class="sugar-toggle">
+            <input type="checkbox" data-nosugar="${item.id}" ${noSugar?'checked':''}>
+            No sugar (skips the spoon)
+          </label>` : ''}
+      `;
       s.appendChild(row);
     });
     wrap.appendChild(s);
   });
-  wrap.querySelectorAll('button').forEach(b=>{
+  wrap.insertAdjacentHTML('beforeend', renderCustomSectionHtml());
+
+  wrap.querySelectorAll('button[data-action]').forEach(b=>{
     b.addEventListener('click', ()=>{
       const id = b.dataset.id;
-      const cur = state.cart[id] || 0;
-      if(b.dataset.action==='plus') state.cart[id] = cur+1;
-      else state.cart[id] = Math.max(0, cur-1);
-      if(state.cart[id]===0) delete state.cart[id];
+      const cur = state.cart[id] || {qty:0, noSugar:false};
+      if(b.dataset.action==='plus') cur.qty += 1;
+      else cur.qty = Math.max(0, cur.qty-1);
+      if(cur.qty===0) delete state.cart[id];
+      else state.cart[id] = cur;
       renderMenu();
       renderTicket();
+      saveState();
     });
   });
+  wrap.querySelectorAll('[data-nosugar]').forEach(chk=>{
+    chk.addEventListener('change', ()=>{
+      const id = chk.dataset.nosugar;
+      if(state.cart[id]) state.cart[id].noSugar = chk.checked;
+      renderTicket();
+      saveState();
+    });
+  });
+  const addBtn = document.getElementById('addCustomItemBtn');
+  if(addBtn) addBtn.addEventListener('click', addCustomItem);
 }
 
-function allMenuItems(){ return [...MENU.Breakfast, ...MENU.Lunch]; }
-
-function computeFee(subtotal){
-  return 0; // delivery is free everywhere within Chuka town
-}
+function computeFee(){ return 0; } // delivery is free within town
 
 function computeEta(){
   const queued = state.orders.filter(o=>o.status==='pending').length;
@@ -689,88 +794,110 @@ function computeEta(){
 function normalizePhone(raw){
   let digits = raw.replace(/\D/g,'');
   if(digits.startsWith('0')) digits = '254' + digits.slice(1);
-  else if(digits.startsWith('254')) { /* already good */ }
   else if(digits.length===9) digits = '254' + digits;
   return digits;
 }
 
+function cartEntries(){
+  return Object.entries(state.cart).map(([id,e])=>({id, qty:e.qty, noSugar:!!e.noSugar}));
+}
+
 function renderTicket(){
+  const { selected } = currentListAndSelection();
   const officeEl = document.getElementById('ticketOffice');
-  officeEl.textContent = state.selectedOffice ? ('→ ' + state.selectedOffice) : 'No location selected';
+  officeEl.textContent = selected ? ('→ ' + selected) : (state.orderType==='delivery' ? 'No location selected' : 'No table selected');
+
+  const entries = cartEntries();
   const itemsWrap = document.getElementById('ticketItems');
-  const entries = Object.entries(state.cart);
   if(entries.length===0){
     itemsWrap.innerHTML = '<div class="empty">Your cart is empty</div>';
   } else {
-    itemsWrap.innerHTML = entries.map(([id,qty])=>{
-      const item = allMenuItems().find(i=>i.id===id);
-      return `<div class="ticket-row"><span>${qty}× ${item.name}</span><span>KES ${item.price*qty}</span></div>`;
+    itemsWrap.innerHTML = entries.map(e=>{
+      const item = menuItemById(e.id);
+      const sugarNote = item.sugarOptional ? (e.noSugar ? ' (no sugar)' : '') : '';
+      return `<div class="ticket-row"><span>${e.qty}× ${item.name}${sugarNote}</span><span>KES ${item.price*e.qty}</span></div>`;
     }).join('');
   }
-  const subtotal = entries.reduce((sum,[id,qty])=>{
-    const item = allMenuItems().find(i=>i.id===id);
-    return sum + item.price*qty;
-  },0);
-  const fee = computeFee(subtotal);
+
+  const manifest = computeManifest(entries);
+  const previewWrap = document.getElementById('cutleryPreviewWrap');
+  previewWrap.innerHTML = entries.length
+    ? `<div class="cutlery-preview">🍽 Cutlery for this order: ${formatManifest(manifest)}</div>` : '';
+
+  const subtotal = entries.reduce((sum,e)=> sum + menuItemById(e.id).price*e.qty, 0);
+  const fee = computeFee();
   const eta = computeEta();
   document.getElementById('ticketSubtotal').textContent = 'KES ' + subtotal;
-  document.getElementById('ticketFee').innerHTML = '<span class="free-tag">FREE — within town</span>';
+  document.getElementById('ticketFee').innerHTML = '<span style="color:var(--leaf-deep); font-weight:700;">FREE — within town</span>';
   document.getElementById('ticketEta').textContent = subtotal>0 ? `~${eta} min` : '—';
   document.getElementById('ticketTotal').textContent = 'KES ' + (subtotal+fee);
-  document.getElementById('placeOrderBtn').disabled = !(state.selectedOffice && entries.length>0);
+
+  const hasLocation = state.orderType==='delivery' ? !!state.selectedOffice : !!state.selectedTable;
+  document.getElementById('placeOrderBtn').disabled = !(hasLocation && entries.length>0);
 }
 
 document.getElementById('placeOrderBtn').addEventListener('click', ()=>{
-  const entries = Object.entries(state.cart);
-  const items = entries.map(([id,qty])=>{
-    const item = allMenuItems().find(i=>i.id===id);
-    return {name:item.name, qty, price:item.price};
+  const entries = cartEntries();
+  const items = entries.map(e=>{
+    const item = menuItemById(e.id);
+    return {id:e.id, name:item.name, qty:e.qty, price:item.price, noSugar:e.noSugar};
   });
   const subtotal = items.reduce((s,i)=>s+i.price*i.qty,0);
-  const fee = computeFee(subtotal);
+  const fee = computeFee();
   const eta = computeEta();
-  const phoneRaw = document.getElementById('customerPhone').value.trim() || '0702 460 690';
+  const manifest = computeManifest(entries);
+  const phoneRaw = document.getElementById('customerPhone').value.trim() || '0703 822 156';
+  const { selected } = currentListAndSelection();
+
   const order = {
     id: 'CC-' + String(state.orderSeq++).padStart(3,'0'),
-    office: state.selectedOffice,
-    items, subtotal, fee, total: subtotal+fee, eta,
+    type: state.orderType,
+    office: selected, // location name OR table name
+    items, manifest, subtotal, fee, total: subtotal+fee, eta,
     paybill: PAYBILL_NUMBER,
     phone: phoneRaw,
     status: 'pending',
-    setNum: null,
     orderedAt: fmtTime(simMinutes),
+    orderedDate: todayDateStr(),
+    activeSince: null, // set when delivered/served
     customer: NAMES[Math.floor(Math.random()*NAMES.length)],
   };
   state.orders.push(order);
-  toast(`Order ${order.id} sent to ${order.office}`);
+  toast(`Order ${order.id} — ${state.orderType==='delivery' ? 'sent to '+order.office : 'placed for '+order.office}`);
   state.cart = {};
   renderMenu();
   renderTicket();
   renderReceiptPanel(order);
   updateNavCounts();
+  saveState();
 });
 
+/* ==================================================================
+   RECEIPT PANEL / PDF / WHATSAPP / PRINTER
+   ================================================================== */
 function renderReceiptPanel(order){
   const panel = document.getElementById('receiptPanel');
+  const destLabel = order.type==='delivery' ? 'Delivering to' : 'Table';
   panel.innerHTML = `
     <div class="receipt-panel">
       <h4>✓ Order confirmed — ${order.id}</h4>
-      <div class="rp-row"><span>Delivering to</span><b>${order.office}</b></div>
-      <div class="rp-row"><span>Items</span><b>${order.items.reduce((s,i)=>s+i.qty,0)}</b></div>
+      <div class="rp-row"><span>Date</span><b>${order.orderedDate}, ${order.orderedAt}</b></div>
+      <div class="rp-row"><span>${destLabel}</span><b>${order.office}</b></div>
+      <div class="rp-row"><span>Cutlery</span><b>${formatManifest(order.manifest)}</b></div>
+      ${order.type==='delivery' ? `
       <div class="rp-row"><span>Delivery</span><b>FREE — within town</b></div>
-      <div class="rp-row"><span>Estimated arrival</span><b>~${order.eta} min</b></div>
+      <div class="rp-row"><span>Estimated arrival</span><b>~${order.eta} min</b></div>` : ''}
       <div class="rp-pay">
         AMOUNT TO PAY: KES ${order.total}<br>
         PAYBILL: ${order.paybill}<br>
-        ACCOUNT NO: ${order.id}
+        ACCOUNT NO: ${PAYBILL_ACCOUNT}
       </div>
       <div class="rp-btns">
         <button class="btn small" id="downloadReceiptBtn">Download PDF receipt</button>
         <button class="btn small whatsapp" id="sendWhatsappBtn">Send via WhatsApp</button>
         <button class="btn small printer" id="printReceiptBtn">Print on P58E</button>
       </div>
-      <div class="rp-note" id="printerStatus"></div>
-      <div class="rp-note">PDF is generated on this device. WhatsApp opens a prefilled chat with the customer — the receipt PDF isn't auto-attached (WhatsApp's click-to-chat link can't carry files); attach the downloaded file manually, or wire up the WhatsApp Cloud API later to send it automatically. Printing needs Chrome on Android/desktop over HTTPS, with the P58E paired in Bluetooth settings first — it'll prompt you to pick the printer on first print.</div>
+      <div class="rp-note" id="printerStatus">PDF is generated on this device. WhatsApp opens a prefilled chat with the customer — the PDF isn't auto-attached (WhatsApp's click-to-chat link can't carry files); attach it manually, or wire up the WhatsApp Cloud API later to send it automatically. Printing needs Chrome on Android/desktop over HTTPS, with the P58E paired in Bluetooth settings first.</div>
     </div>`;
   document.getElementById('downloadReceiptBtn').addEventListener('click', ()=>downloadReceiptPDF(order));
   document.getElementById('sendWhatsappBtn').addEventListener('click', ()=>sendReceiptWhatsApp(order));
@@ -779,43 +906,49 @@ function renderReceiptPanel(order){
 
 function downloadReceiptPDF(order){
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({ unit:'mm', format:[80, 150] }); // thermal-receipt-like width
+  const doc = new jsPDF({ unit:'mm', format:[80, 160] });
   let y = 10;
   doc.setFont('helvetica','bold'); doc.setFontSize(12);
   doc.text('Duos Signature Kitchen', 40, y, {align:'center'}); y+=5;
   doc.setFont('helvetica','normal'); doc.setFontSize(8);
-  doc.text('Chuka Town · 0702 460 690', 40, y, {align:'center'}); y+=6;
+  doc.text('Ushirika Plaza, Chuka Town', 40, y, {align:'center'}); y+=4;
+  doc.text('0703 822 156', 40, y, {align:'center'}); y+=6;
   doc.setLineWidth(0.2); doc.line(6,y,74,y); y+=5;
 
   doc.setFontSize(9);
   doc.text(`Receipt: ${order.id}`, 6, y); y+=4.5;
+  doc.text(`Date: ${order.orderedDate}`, 6, y); y+=4.5;
   doc.text(`Time: ${order.orderedAt}`, 6, y); y+=4.5;
-  doc.text(`Deliver to: ${order.office}`, 6, y); y+=4.5;
+  doc.text(`${order.type==='delivery'?'Deliver to':'Table'}: ${order.office}`, 6, y); y+=4.5;
   doc.text(`Customer: ${order.customer}`, 6, y); y+=4.5;
   doc.text(`WhatsApp: ${order.phone}`, 6, y); y+=6;
   doc.line(6,y,74,y); y+=5;
 
   order.items.forEach(i=>{
-    doc.text(`${i.qty}x ${i.name}`, 6, y);
+    const label = `${i.qty}x ${i.name}${i.noSugar?' (no sugar)':''}`;
+    doc.text(label, 6, y);
     doc.text(`KES ${i.price*i.qty}`, 74, y, {align:'right'});
     y+=4.5;
   });
   y+=1; doc.line(6,y,74,y); y+=5;
 
   doc.text('Subtotal', 6, y); doc.text(`KES ${order.subtotal}`, 74, y, {align:'right'}); y+=4.5;
-  doc.text('Delivery', 6, y); doc.text('FREE (within town)', 74, y, {align:'right'}); y+=4.5;
+  if(order.type==='delivery'){ doc.text('Delivery', 6, y); doc.text('FREE (within town)', 74, y, {align:'right'}); y+=4.5; }
   doc.setFont('helvetica','bold');
   doc.text('TOTAL DUE', 6, y); doc.text(`KES ${order.total}`, 74, y, {align:'right'}); y+=7;
 
   doc.setFont('helvetica','normal');
   doc.line(6,y,74,y); y+=5;
   doc.text(`Pay via Paybill: ${order.paybill}`, 6, y); y+=4.5;
-  doc.text(`Account No: ${order.id}`, 6, y); y+=4.5;
-  doc.text(`Est. delivery time: ~${order.eta} min`, 6, y); y+=6;
+  doc.text(`Account No: ${PAYBILL_ACCOUNT}`, 6, y); y+=4.5;
+  if(order.type==='delivery'){ doc.text(`Est. delivery time: ~${order.eta} min`, 6, y); y+=6; } else { y+=1.5; }
 
   doc.setFontSize(7.5);
-  doc.text('Cutlery is on loan for this order — please', 40, y, {align:'center'}); y+=3.8;
-  doc.text('hand it back to our waiter on collection.', 40, y, {align:'center'}); y+=6;
+  const cutleryLines = doc.splitTextToSize(`Cutlery: ${formatManifest(order.manifest)}`, 66);
+  cutleryLines.forEach(l=>{ doc.text(l, 40, y, {align:'center'}); y+=3.8; });
+  y+=2;
+  doc.text('Please return cutlery to our waiter', 40, y, {align:'center'}); y+=3.8;
+  doc.text('on collection.', 40, y, {align:'center'}); y+=6;
   doc.setFont('helvetica','bold');
   doc.text('Asante for your order!', 40, y, {align:'center'});
 
@@ -827,33 +960,30 @@ function sendReceiptWhatsApp(order){
   const phone = normalizePhone(order.phone);
   const lines = [
     `*Duos Signature Kitchen* — Order ${order.id}`,
-    `Delivering to: ${order.office}`,
+    `${order.orderedDate}, ${order.orderedAt}`,
+    `${order.type==='delivery'?'Delivering to':'Table'}: ${order.office}`,
     ``,
-    ...order.items.map(i=>`${i.qty}x ${i.name} — KES ${i.price*i.qty}`),
+    ...order.items.map(i=>`${i.qty}x ${i.name}${i.noSugar?' (no sugar)':''} — KES ${i.price*i.qty}`),
+    ``,
+    `Cutlery: ${formatManifest(order.manifest)}`,
     ``,
     `Subtotal: KES ${order.subtotal}`,
-    `Delivery: FREE (within Chuka town)`,
-    `*Total due: KES ${order.total}*`,
-    ``,
-    `Pay via Paybill *${order.paybill}*, Account *${order.id}*`,
-    `Estimated arrival: ~${order.eta} min`,
-    ``,
-    `Receipt PDF attached separately. Asante!`
   ];
+  if(order.type==='delivery') lines.push(`Delivery: FREE (within Chuka town)`);
+  lines.push(
+    `*Total due: KES ${order.total}*`, ``,
+    `Pay via Paybill *${order.paybill}*, Account *${PAYBILL_ACCOUNT}*`,
+  );
+  if(order.type==='delivery') lines.push(`Estimated arrival: ~${order.eta} min`);
+  lines.push(``, `Receipt PDF attached separately. Asante!`);
+
   const text = encodeURIComponent(lines.join('\n'));
   window.open(`https://wa.me/${phone}?text=${text}`, '_blank');
 }
 
-/* ---------------- P58E THERMAL PRINTER (Web Bluetooth / ESC-POS) ---------------- */
-// Common service/characteristic UUIDs used by generic BLE 58mm ESC-POS printers
-// (the pattern most P58E-style clone printers ship with). Some units use different
-// UUIDs — if requestDevice can't find a matching service, pair the printer once in
-// the phone/PC Bluetooth settings first, then adjust these two constants to match
-// the actual printer's advertised service.
 const PRINTER_SERVICE_UUID = '000018f0-0000-1000-8000-00805f9b34fb';
 const PRINTER_CHAR_UUID    = '00002af1-0000-1000-8000-00805f9b34fb';
-const RECEIPT_WIDTH = 32; // characters per line on a 58mm printer, standard font
-
+const RECEIPT_WIDTH = 32;
 let printerDevice = null;
 let printerCharacteristic = null;
 
@@ -864,7 +994,7 @@ function setPrinterStatus(msg){
 
 async function connectPrinter(){
   if(!navigator.bluetooth){
-    setPrinterStatus('Web Bluetooth isn\'t supported in this browser. Use Chrome on Android or desktop, over HTTPS.');
+    setPrinterStatus("Web Bluetooth isn't supported in this browser. Use Chrome on Android or desktop, over HTTPS.");
     return false;
   }
   try{
@@ -890,12 +1020,10 @@ function padLine(left, right, width=RECEIPT_WIDTH){
   const space = Math.max(1, width - left.length - right.length);
   return left + ' '.repeat(space) + right + '\n';
 }
-
 function centerLine(text, width=RECEIPT_WIDTH){
   text = String(text);
   if(text.length>=width) return text.slice(0,width) + '\n';
-  const padTotal = width - text.length;
-  const padLeft = Math.floor(padTotal/2);
+  const padLeft = Math.floor((width-text.length)/2);
   return ' '.repeat(padLeft) + text + '\n';
 }
 
@@ -904,43 +1032,45 @@ function buildEscPosReceipt(order){
   const chunks = [];
   const push = (arr)=>chunks.push(arr instanceof Uint8Array ? arr : enc.encode(arr));
 
-  push(new Uint8Array([0x1B,0x40]));           // ESC @  — initialize
-  push(new Uint8Array([0x1B,0x61,0x01]));      // ESC a 1 — center align
-  push(new Uint8Array([0x1B,0x45,0x01]));      // ESC E 1 — bold on
+  push(new Uint8Array([0x1B,0x40]));
+  push(new Uint8Array([0x1B,0x61,0x01]));
+  push(new Uint8Array([0x1B,0x45,0x01]));
   push('Duos Signature Kitchen\n');
-  push(new Uint8Array([0x1B,0x45,0x00]));      // bold off
-  push('Chuka Town - 0702 460 690\n');
-  push(new Uint8Array([0x1B,0x61,0x00]));      // left align
+  push(new Uint8Array([0x1B,0x45,0x00]));
+  push('Ushirika Plaza, Chuka Town\n');
+  push('0703 822 156\n');
+  push(new Uint8Array([0x1B,0x61,0x00]));
   push('-'.repeat(RECEIPT_WIDTH) + '\n');
 
   push(`Receipt: ${order.id}\n`);
+  push(`Date: ${order.orderedDate}\n`);
   push(`Time: ${order.orderedAt}\n`);
-  push(`To: ${order.office}\n`);
+  push(`${order.type==='delivery'?'To':'Table'}: ${order.office}\n`);
   push(`Customer: ${order.customer}\n`);
   push('-'.repeat(RECEIPT_WIDTH) + '\n');
 
   order.items.forEach(i=>{
-    push(padLine(`${i.qty}x ${i.name}`, `KES ${i.price*i.qty}`));
+    const label = `${i.qty}x ${i.name}${i.noSugar?' (no sugar)':''}`;
+    push(padLine(label, `KES ${i.price*i.qty}`));
   });
   push('-'.repeat(RECEIPT_WIDTH) + '\n');
 
   push(padLine('Subtotal', `KES ${order.subtotal}`));
-  push(padLine('Delivery', 'FREE'));
+  if(order.type==='delivery') push(padLine('Delivery', 'FREE'));
   push(new Uint8Array([0x1B,0x45,0x01]));
   push(padLine('TOTAL DUE', `KES ${order.total}`));
   push(new Uint8Array([0x1B,0x45,0x00]));
   push('-'.repeat(RECEIPT_WIDTH) + '\n');
 
   push(`Paybill: ${order.paybill}\n`);
-  push(`Account: ${order.id}\n`);
-  push(`Est. delivery: ~${order.eta} min\n\n`);
-  push(centerLine('Cutlery is on loan for this'));
-  push(centerLine('order - please return to our'));
-  push(centerLine('waiter on collection.'));
+  push(`Account: ${PAYBILL_ACCOUNT}\n`);
+  if(order.type==='delivery') push(`Est. delivery: ~${order.eta} min\n`);
   push('\n');
-  push(new Uint8Array([0x1B,0x45,0x01]));
-  push(centerLine('Asante for your order!'));
-  push(new Uint8Array([0x1B,0x45,0x00]));
+  push(centerLine('Cutlery for this order:'));
+  formatManifest(order.manifest).split(', ').forEach(l=>push(centerLine(l)));
+  push('\n');
+  push(centerLine('Please return cutlery on'));
+  push(centerLine('collection. Asante!'));
   push('\n\n\n');
 
   const totalLen = chunks.reduce((s,c)=>s+c.length,0);
@@ -959,7 +1089,7 @@ async function printReceiptP58E(order){
   }
   try{
     const bytes = buildEscPosReceipt(order);
-    const chunkSize = 180; // stay under typical BLE MTU
+    const chunkSize = 180;
     for(let i=0;i<bytes.length;i+=chunkSize){
       await printerCharacteristic.writeValue(bytes.slice(i, i+chunkSize));
     }
@@ -973,41 +1103,84 @@ async function printReceiptP58E(order){
   }
 }
 
-/* ---------------- DISPATCH VIEW ---------------- */
-function assignSet(order){
-  const free = state.sets.find(s=>s.status==='kitchen');
-  if(!free){ toast('No free cutlery sets in kitchen — collect some first!'); return null; }
-  free.status = 'out';
-  free.office = order.office;
-  free.outSince = simMinutes;
-  free.orderId = order.id;
-  order.setNum = free.num;
-  return free.num;
+/* ==================================================================
+   DISPATCH BOARD
+   ================================================================== */
+function statusPillClass(status){
+  if(status==='pending') return 'status-pending';
+  if(status==='delivered' || status==='served') return 'status-active';
+  return 'status-done';
+}
+function statusLabel(order){
+  const map = {
+    delivery: {pending:'pending', delivered:'out for delivery', collected:'collected'},
+    dinein:   {pending:'pending', served:'served', cleared:'cleared'}
+  };
+  return map[order.type][order.status];
 }
 
-function deliverOrder(orderId){
+function progressOrder(orderId){
   const order = state.orders.find(o=>o.id===orderId);
-  if(!order || order.status!=='pending') return;
-  const setNum = assignSet(order);
-  if(setNum===null) return;
-  order.status = 'delivered';
-  order.deliveredAt = fmtTime(simMinutes);
-  toast(`Order ${order.id} delivered with cutlery set #${setNum}`);
-  renderDispatch();
-  refreshCutleryView();
-  updateNavCounts();
+  if(!order) return;
+  if(order.type==='delivery' && order.status==='pending'){
+    order.status = 'delivered';
+    order.activeSince = simMinutes;
+    toast(`Order ${order.id} delivered — ${formatManifest(order.manifest)} out`);
+  } else if(order.type==='dinein' && order.status==='pending'){
+    order.status = 'served';
+    order.activeSince = simMinutes;
+    toast(`Order ${order.id} served — ${formatManifest(order.manifest)} in use`);
+  }
+  renderDispatch(); refreshCutleryView(); updateNavCounts(); saveState();
 }
 
-function collectOrder(orderId){
-  const order = state.orders.find(o=>o.id===orderId);
-  if(!order || order.status!=='delivered') return;
-  const set = state.sets.find(s=>s.num===order.setNum);
-  if(set){ set.status='kitchen'; set.office=null; set.outSince=null; set.orderId=null; }
-  order.status = 'collected';
-  toast(`Set #${order.setNum} collected from ${order.office}`);
+function toggleChecklist(orderId){
+  if(openChecklists.has(orderId)) openChecklists.delete(orderId);
+  else openChecklists.add(orderId);
   renderDispatch();
-  refreshCutleryView();
-  updateNavCounts();
+}
+
+function confirmReturn(orderId, mode){
+  // mode: 'collect' (delivery, checked = returned) or 'breakage' (dinein, checked = broken)
+  const order = state.orders.find(o=>o.id===orderId);
+  if(!order) return;
+  const today = todayDateStr();
+  TABLEWARE_ORDER.forEach(type=>{
+    if(!order.manifest[type]) return;
+    const box = document.getElementById(`chk-${orderId}-${type}`);
+    const checked = box ? box.checked : true;
+    const lost = mode==='collect' ? !checked : checked;
+    if(lost){
+      state.inventoryStock[type] = Math.max(0, (state.inventoryStock[type]||0) - order.manifest[type]);
+      state.lostLog.push({date:today, orderId, item:type, qty:order.manifest[type]});
+    }
+  });
+  order.status = order.type==='delivery' ? 'collected' : 'cleared';
+  openChecklists.delete(orderId);
+  toast(`Order ${order.id} closed${mode==='collect'?' — collection recorded':' — table cleared'}`);
+  renderDispatch(); refreshCutleryView(); updateNavCounts(); saveState();
+}
+
+function clearTableClean(orderId){
+  const order = state.orders.find(o=>o.id===orderId);
+  if(!order) return;
+  order.status = 'cleared';
+  toast(`${order.office} cleared — all cutlery back`);
+  renderDispatch(); refreshCutleryView(); updateNavCounts(); saveState();
+}
+
+function renderChecklistHtml(order, mode){
+  const label = mode==='collect' ? 'returned' : 'broken/missing';
+  return `
+    <div class="checklist">
+      <div class="cl-title">Confirm which items came back ${mode==='collect'?'':'(tick anything broken)'}</div>
+      ${TABLEWARE_ORDER.filter(t=>order.manifest[t]).map(t=>`
+        <label class="cl-row">
+          <input type="checkbox" id="chk-${order.id}-${t}" ${mode==='collect' ? 'checked' : ''}>
+          ${order.manifest[t]} ${TABLEWARE_LABELS[t]}${order.manifest[t]>1?'s':''} — ${label} if ${mode==='collect'?'ticked':'ticked'}
+        </label>`).join('')}
+      <button class="btn small" style="margin-top:8px;" onclick="confirmReturn('${order.id}','${mode}')">Confirm</button>
+    </div>`;
 }
 
 function renderDispatch(){
@@ -1017,125 +1190,147 @@ function renderDispatch(){
     board.innerHTML = '<div class="empty" style="grid-column:1/-1;">No orders yet — place one from the Order tab, or simulate some.</div>';
     return;
   }
-  const byOffice = {};
-  state.orders.forEach(o=>{ (byOffice[o.office] = byOffice[o.office]||[]).push(o); });
+  const byLocation = {};
+  state.orders.forEach(o=>{ (byLocation[o.office] = byLocation[o.office]||[]).push(o); });
 
-  Object.entries(byOffice).forEach(([office, orders])=>{
+  Object.entries(byLocation).forEach(([loc, orders])=>{
     const col = document.createElement('div');
     col.className = 'office-col';
-    const activeCount = orders.filter(o=>o.status!=='collected').length;
-    col.innerHTML = `<div class="oc-head"><span>${office}</span><span class="cnt">${activeCount} active</span></div>`;
+    const activeCount = orders.filter(o=>o.status!=='collected' && o.status!=='cleared').length;
+    const type = orders[0].type;
+    col.innerHTML = `<div class="oc-head"><span>${loc}<span class="typebadge">${type==='delivery'?'delivery':'dine-in'}</span></span><span class="cnt">${activeCount} active</span></div>`;
     orders.forEach(o=>{
       const card = document.createElement('div');
       card.className = 'order-card';
-      const pillClass = o.status==='pending' ? 'status-pending' : o.status==='delivered' ? 'status-delivered':'status-collected';
+      const pillClass = statusPillClass(o.status);
+      let actionsHtml = '';
+      if(o.type==='delivery'){
+        if(o.status==='pending') actionsHtml = `<button class="btn small" onclick="progressOrder('${o.id}')">Mark delivered</button>`;
+        else if(o.status==='delivered') actionsHtml = `<button class="btn small ghost" onclick="toggleChecklist('${o.id}')">${openChecklists.has(o.id)?'Hide checklist':'Mark collected'}</button>`;
+      } else {
+        if(o.status==='pending') actionsHtml = `<button class="btn small" onclick="progressOrder('${o.id}')">Mark served</button>`;
+        else if(o.status==='served') actionsHtml = `
+          <button class="btn small" onclick="clearTableClean('${o.id}')">Clear table</button>
+          <button class="btn small ghost" onclick="toggleChecklist('${o.id}')">${openChecklists.has(o.id)?'Hide breakage form':'Report breakage'}</button>`;
+      }
+      const isOverdue = o.type==='delivery' && o.status==='delivered' && o.activeSince!=null && (simMinutes-o.activeSince)>=OVERDUE_MIN;
       card.innerHTML = `
         <div class="oc-top">
-          <div>
-            <div class="oc-id">${o.id} · ${o.customer} · ${o.orderedAt}</div>
-          </div>
-          <span class="status-pill ${pillClass}">${o.status}</span>
+          <div><div class="oc-id">${o.id} · ${o.customer} · ${o.orderedDate}, ${o.orderedAt}${isOverdue?'<span class="overdue-tag">OVERDUE</span>':''}</div></div>
+          <span class="status-pill ${pillClass}">${statusLabel(o)}</span>
         </div>
-        <div class="oc-items">${o.items.map(i=>`${i.qty}× ${i.name}`).join(', ')}<br><b>KES ${o.total}</b></div>
-        ${o.setNum ? `<div class="oc-set">Cutlery set #${o.setNum}</div>` : ''}
-        <div class="oc-actions" style="margin-top:8px;">
-          ${o.status==='pending' ? `<button class="btn small" data-deliver="${o.id}">Mark delivered</button>` : ''}
-          ${o.status==='delivered' ? `<button class="btn small ghost" data-collect="${o.id}">Mark collected</button>` : ''}
-        </div>`;
+        <div class="oc-items">${o.items.map(i=>`${i.qty}× ${i.name}${i.noSugar?' (no sugar)':''}`).join(', ')}<br><b>KES ${o.total}</b></div>
+        <div class="oc-cutlery">🍽 ${formatManifest(o.manifest)}</div>
+        <div class="oc-actions">${actionsHtml}</div>
+        ${openChecklists.has(o.id) ? renderChecklistHtml(o, o.type==='delivery' ? 'collect' : 'breakage') : ''}
+      `;
       col.appendChild(card);
     });
     board.appendChild(col);
   });
-
-  board.querySelectorAll('[data-deliver]').forEach(b=>b.addEventListener('click', ()=>deliverOrder(b.dataset.deliver)));
-  board.querySelectorAll('[data-collect]').forEach(b=>b.addEventListener('click', ()=>collectOrder(b.dataset.collect)));
 }
 
-function refreshDispatchOverdueVisuals(){ /* placeholder for future pulsing overdue cards */ }
-
 document.getElementById('deliverAllBtn').addEventListener('click', ()=>{
-  state.orders.filter(o=>o.status==='pending').forEach(o=>deliverOrder(o.id));
+  state.orders.filter(o=>o.status==='pending').forEach(o=>progressOrder(o.id));
 });
 
 document.getElementById('seedOrdersBtn').addEventListener('click', ()=>{
   const n = 2 + Math.floor(Math.random()*3);
   for(let i=0;i<n;i++){
-    const office = state.locations[Math.floor(Math.random()*state.locations.length)];
+    const type = Math.random()<0.5 ? 'delivery' : 'dinein';
+    const list = type==='delivery' ? state.locations : state.tables;
+    const office = list[Math.floor(Math.random()*list.length)];
     const pool = allMenuItems();
     const pickCount = 1 + Math.floor(Math.random()*2);
     const picked = {};
     for(let j=0;j<pickCount;j++){
       const item = pool[Math.floor(Math.random()*pool.length)];
-      picked[item.id] = (picked[item.id]||0) + 1;
+      const cur = picked[item.id] || {qty:0, noSugar:Math.random()<0.3};
+      cur.qty += 1;
+      picked[item.id] = cur;
     }
-    const items = Object.entries(picked).map(([id,qty])=>{
-      const item = pool.find(i=>i.id===id);
-      return {name:item.name, qty, price:item.price};
+    const entries = Object.entries(picked).map(([id,v])=>({id, qty:v.qty, noSugar:v.noSugar}));
+    const items = entries.map(e=>{
+      const item = menuItemById(e.id);
+      return {id:e.id, name:item.name, qty:e.qty, price:item.price, noSugar:e.noSugar};
     });
-    const total = items.reduce((s,i)=>s+i.price*i.qty,0);
+    const subtotal = items.reduce((s,i)=>s+i.price*i.qty,0);
+    const manifest = computeManifest(entries);
     state.orders.push({
       id: 'CC-' + String(state.orderSeq++).padStart(3,'0'),
-      office, items, total, status:'pending', setNum:null,
-      orderedAt: fmtTime(simMinutes),
+      type, office, items, manifest, subtotal, fee:0, total:subtotal,
+      eta: computeEta(), paybill: PAYBILL_NUMBER, phone:'0703 822 156',
+      status:'pending', activeSince:null,
+      orderedAt: fmtTime(simMinutes), orderedDate: todayDateStr(),
       customer: NAMES[Math.floor(Math.random()*NAMES.length)],
     });
   }
   toast(`${n} new order(s) came in`);
   renderDispatch();
   updateNavCounts();
+  saveState();
 });
 
-/* ---------------- CUTLERY VIEW ---------------- */
+/* ==================================================================
+   CUTLERY / INVENTORY VIEW
+   ================================================================== */
 function refreshCutleryView(){
-  const inKitchen = state.sets.filter(s=>s.status==='kitchen').length;
-  const out = state.sets.filter(s=>s.status==='out').length;
-  const overdue = state.sets.filter(s=>s.status==='out' && (simMinutes - s.outSince) >= 300).length;
-  document.getElementById('statInKitchen').textContent = inKitchen;
-  document.getElementById('statOut').textContent = out;
-  document.getElementById('statOverdue').textContent = overdue;
-  document.getElementById('outCount').textContent = out;
+  const out = inventoryOutTotals();
+  const invGrid = document.getElementById('invGrid');
+  invGrid.innerHTML = TABLEWARE_ORDER.map(t=>{
+    const stock = state.inventoryStock[t]||0;
+    const outQty = out[t]||0;
+    const avail = stock - outQty;
+    return `<div class="inv-tile">
+      <div class="it-name">${TABLEWARE_LABELS[t]}s</div>
+      <div class="it-nums">${avail} <span>/ ${stock} avail</span></div>
+    </div>`;
+  }).join('');
 
-  const body = document.getElementById('setsBody');
-  if(!document.getElementById('view-cutlery').classList.contains('active') && body.dataset.rendered==='1'){
-    // still update counts above even if not visible, but skip expensive table rerender
-  }
-  body.innerHTML = '';
-  state.sets.forEach(s=>{
-    const tr = document.createElement('tr');
-    const isOverdue = s.status==='out' && (simMinutes - s.outSince) >= 300;
-    if(isOverdue) tr.className='overdue-row';
-    const outSinceStr = s.status==='out' ? fmtTime(s.outSince) : '—';
-    tr.innerHTML = `
-      <td><span class="setbadge">#${String(s.num).padStart(2,'0')}</span></td>
-      <td>${s.status==='kitchen' ? 'In kitchen' : (isOverdue ? '<span class="overdue-tag">Overdue</span>' : 'Out for delivery')}</td>
-      <td>${s.office || '—'}</td>
-      <td>${outSinceStr}</td>
-      <td>${s.orderId || '—'}</td>
-      <td>${s.status==='out' ? `<button class="btn small ghost" data-quickcollect="${s.orderId}">Collect</button>` : ''}</td>
-    `;
-    body.appendChild(tr);
-  });
-  body.dataset.rendered='1';
-  body.querySelectorAll('[data-quickcollect]').forEach(b=>b.addEventListener('click', ()=>{
-    collectOrder(b.dataset.quickcollect);
-    refreshCutleryView();
-  }));
+  const today = todayDateStr();
+  const lostToday = state.lostLog.filter(l=>l.date===today).reduce((s,l)=>s+l.qty,0);
+  document.getElementById('statLostToday').textContent = lostToday;
+  const outDeliveries = state.orders.filter(o=>o.type==='delivery' && o.status==='delivered').length;
+  const occupiedTables = state.orders.filter(o=>o.type==='dinein' && o.status==='served').length;
+  document.getElementById('statOutDelivery').textContent = outDeliveries;
+  document.getElementById('statTablesOccupied').textContent = occupiedTables;
+  document.getElementById('outCount').textContent = outDeliveries + occupiedTables;
+
+  const deliveryBody = document.getElementById('deliveryOutBody');
+  const deliveries = state.orders.filter(o=>o.type==='delivery' && o.status==='delivered');
+  deliveryBody.innerHTML = deliveries.length ? deliveries.map(o=>{
+    const isOverdue = o.activeSince!=null && (simMinutes-o.activeSince)>=OVERDUE_MIN;
+    return `<tr class="${isOverdue?'overdue-row':''}">
+      <td>${o.id}</td><td>${o.office}</td><td>${formatManifest(o.manifest)}</td>
+      <td>${o.activeSince!=null?fmtTime(o.activeSince):'—'}${isOverdue?' <span class="overdue-tag">OVERDUE</span>':''}</td>
+      <td><button class="btn small ghost" onclick="document.querySelector(\`[data-view=dispatch]\`).click(); toggleChecklist('${o.id}')">Collect</button></td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="5" class="empty">Nothing out for delivery right now</td></tr>`;
+
+  const tableBody = document.getElementById('tablesOutBody');
+  const tables = state.orders.filter(o=>o.type==='dinein' && o.status==='served');
+  tableBody.innerHTML = tables.length ? tables.map(o=>`
+    <tr>
+      <td>${o.id}</td><td>${o.office}</td><td>${formatManifest(o.manifest)}</td>
+      <td>${o.activeSince!=null?fmtTime(o.activeSince):'—'}</td>
+      <td><button class="btn small ghost" onclick="clearTableClean('${o.id}')">Clear</button></td>
+    </tr>`).join('') : `<tr><td colspan="5" class="empty">No tables currently occupied</td></tr>`;
 }
 
-/* ---------------- REPORTS VIEW ---------------- */
+/* ==================================================================
+   REPORTS
+   ================================================================== */
 function renderReports(){
   const revenue = state.orders.reduce((s,o)=>s+o.total,0);
   document.getElementById('repRevenue').textContent = 'KES ' + revenue;
   document.getElementById('repOrders').textContent = state.orders.length;
-  const outstanding = state.sets.filter(s=>s.status==='out').length;
-  document.getElementById('repOutstanding').textContent = outstanding;
+  document.getElementById('repDinein').textContent = state.orders.filter(o=>o.type==='dinein').length;
+  const today = todayDateStr();
+  document.getElementById('repLost').textContent = state.lostLog.filter(l=>l.date===today).reduce((s,l)=>s+l.qty,0);
 
   const byOffice = {};
   state.orders.forEach(o=>{ byOffice[o.office] = (byOffice[o.office]||0)+1; });
-  const topOffice = Object.entries(byOffice).sort((a,b)=>b[1]-a[1])[0];
-  document.getElementById('repTopOffice').textContent = topOffice ? topOffice[0].split(' ')[0] : '—';
-
-  const maxOffice = topOffice ? topOffice[1] : 1;
+  const maxOffice = Math.max(1, ...Object.values(byOffice));
   document.getElementById('barByOffice').innerHTML = Object.entries(byOffice).length
     ? Object.entries(byOffice).sort((a,b)=>b[1]-a[1]).map(([office,count])=>`
       <div class="bl-row">
@@ -1158,13 +1353,19 @@ function renderReports(){
     : '<div class="empty">No orders yet</div>';
 }
 
-/* ---------------- NAV COUNTS ---------------- */
+/* ==================================================================
+   NAV COUNTS
+   ================================================================== */
 function updateNavCounts(){
   document.getElementById('pendingCount').textContent = state.orders.filter(o=>o.status==='pending').length;
-  document.getElementById('outCount').textContent = state.sets.filter(s=>s.status==='out').length;
+  const outDeliveries = state.orders.filter(o=>o.type==='delivery' && o.status==='delivered').length;
+  const occupiedTables = state.orders.filter(o=>o.type==='dinein' && o.status==='served').length;
+  document.getElementById('outCount').textContent = outDeliveries + occupiedTables;
 }
 
-/* ---------------- PWA: SERVICE WORKER ---------------- */
+/* ==================================================================
+   PWA: SERVICE WORKER
+   ================================================================== */
 if('serviceWorker' in navigator){
   window.addEventListener('load', ()=>{
     navigator.serviceWorker.register('./sw.js')
@@ -1173,8 +1374,10 @@ if('serviceWorker' in navigator){
   });
 }
 
-/* ---------------- INIT ---------------- */
-renderOfficeSelect();
+/* ==================================================================
+   INIT
+   ================================================================== */
+setOrderType(state.orderType); // also renders office select + ticket
 renderMenu();
 renderTicket();
 renderDispatch();
