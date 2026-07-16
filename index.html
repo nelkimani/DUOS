@@ -358,6 +358,16 @@
           <div class="barlist" id="barByItem"></div>
         </div>
       </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3>Export a PDF report</h3>
+        <p style="font-size:12.5px; color:rgba(31,42,30,0.6); margin:0 0 12px;">Pulls from every order saved on this device — revenue, orders by location, top items, and any cutlery lost or broken over the period.</p>
+        <div class="rp-btns" style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn small" id="dailyReportBtn" style="flex:1; min-width:150px;">Today's PDF</button>
+          <button class="btn small" id="weeklyReportBtn" style="flex:1; min-width:150px;">Weekly PDF (last 7 days)</button>
+          <button class="btn small" id="monthlyReportBtn" style="flex:1; min-width:150px;">Monthly PDF (last 30 days)</button>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -481,6 +491,20 @@ function fmtTime(mins){
 }
 function todayDateStr(){
   return new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+}
+function todayISO(){
+  return new Date().toISOString().slice(0,10);
+}
+function getOrderDateObj(order){
+  if(order.orderedISO){
+    const d = new Date(order.orderedISO + 'T12:00:00');
+    if(!isNaN(d)) return d;
+  }
+  if(order.orderedDate){
+    const parsed = new Date(order.orderedDate);
+    if(!isNaN(parsed)) return parsed;
+  }
+  return null;
 }
 setInterval(()=>{
   simMinutes += 6;
@@ -859,6 +883,7 @@ document.getElementById('placeOrderBtn').addEventListener('click', ()=>{
     status: 'pending',
     orderedAt: fmtTime(simMinutes),
     orderedDate: todayDateStr(),
+    orderedISO: todayISO(),
     activeSince: null, // set when delivered/served
     customer: NAMES[Math.floor(Math.random()*NAMES.length)],
   };
@@ -1152,7 +1177,7 @@ function confirmReturn(orderId, mode){
     const lost = mode==='collect' ? !checked : checked;
     if(lost){
       state.inventoryStock[type] = Math.max(0, (state.inventoryStock[type]||0) - order.manifest[type]);
-      state.lostLog.push({date:today, orderId, item:type, qty:order.manifest[type]});
+      state.lostLog.push({date:today, dateISO:todayISO(), orderId, item:type, qty:order.manifest[type]});
     }
   });
   order.status = order.type==='delivery' ? 'collected' : 'cleared';
@@ -1261,7 +1286,7 @@ document.getElementById('seedOrdersBtn').addEventListener('click', ()=>{
       type, office, items, manifest, subtotal, fee:0, total:subtotal,
       eta: computeEta(), paybill: PAYBILL_NUMBER, phone:'0703 822 156',
       status:'pending', activeSince:null,
-      orderedAt: fmtTime(simMinutes), orderedDate: todayDateStr(),
+      orderedAt: fmtTime(simMinutes), orderedDate: todayDateStr(), orderedISO: todayISO(),
       customer: NAMES[Math.floor(Math.random()*NAMES.length)],
     });
   }
@@ -1352,6 +1377,135 @@ function renderReports(){
       </div>`).join('')
     : '<div class="empty">No orders yet</div>';
 }
+
+/* ---------------- PDF EXPORT: DAILY / WEEKLY / MONTHLY REPORTS ---------------- */
+function ordersInLastNDays(n){
+  const end = new Date(); end.setHours(23,59,59,999);
+  const start = new Date(); start.setDate(start.getDate() - (n-1)); start.setHours(0,0,0,0);
+  return state.orders.filter(o=>{
+    const d = getOrderDateObj(o);
+    return d && d>=start && d<=end;
+  });
+}
+function lostLogInLastNDays(n){
+  const end = new Date(); end.setHours(23,59,59,999);
+  const start = new Date(); start.setDate(start.getDate() - (n-1)); start.setHours(0,0,0,0);
+  return state.lostLog.filter(l=>{
+    const d = l.dateISO ? new Date(l.dateISO+'T12:00:00') : new Date(l.date);
+    return !isNaN(d) && d>=start && d<=end;
+  });
+}
+
+function downloadRangeReport(days, label){
+  const orders = ordersInLastNDays(days);
+  const lost = lostLogInLastNDays(days);
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit:'mm', format:'a4' });
+  const marginX = 15, pageW = 210, pageBottom = 280;
+  let y = 18;
+
+  function checkBreak(){
+    if(y > pageBottom){ doc.addPage(); y = 18; }
+  }
+  function fmtDate(d){ return d.toLocaleDateString('en-GB', {day:'2-digit', month:'short', year:'numeric'}); }
+
+  doc.setFont('helvetica','bold'); doc.setFontSize(16);
+  doc.text('Duos Signature Kitchen', marginX, y); y+=7;
+  doc.setFont('helvetica','normal'); doc.setFontSize(10);
+  doc.text('Ushirika Plaza, Chuka Town · 0703 822 156', marginX, y); y+=8;
+  doc.setDrawColor(180); doc.line(marginX, y, pageW-marginX, y); y+=8;
+
+  doc.setFont('helvetica','bold'); doc.setFontSize(13);
+  doc.text(`${label} Report`, marginX, y); y+=6;
+  doc.setFont('helvetica','normal'); doc.setFontSize(9.5);
+  const rangeEnd = new Date();
+  const rangeStart = new Date(); rangeStart.setDate(rangeStart.getDate() - (days-1));
+  doc.text(`Period: ${fmtDate(rangeStart)} - ${fmtDate(rangeEnd)}`, marginX, y); y+=5;
+  doc.text(`Generated: ${fmtDate(new Date())}, ${fmtTime(simMinutes)}`, marginX, y); y+=10;
+
+  const revenue = orders.reduce((s,o)=>s+o.total,0);
+  const deliveryCount = orders.filter(o=>o.type==='delivery').length;
+  const dineinCount = orders.filter(o=>o.type==='dinein').length;
+  const lostQty = lost.reduce((s,l)=>s+l.qty,0);
+
+  doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.text('Summary', marginX, y); y+=6;
+  doc.setFont('helvetica','normal'); doc.setFontSize(9.5);
+  [
+    ['Total revenue', `KES ${revenue}`],
+    ['Total orders', `${orders.length}`],
+    ['Delivery orders', `${deliveryCount}`],
+    ['Dine-in orders', `${dineinCount}`],
+    ['Cutlery lost / broken', `${lostQty}`],
+  ].forEach(([k,v])=>{ doc.text(k, marginX, y); doc.text(v, marginX+90, y); y+=5.5; });
+  y+=5;
+
+  checkBreak();
+  doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.text('Orders by location', marginX, y); y+=6;
+  doc.setFont('helvetica','normal'); doc.setFontSize(9);
+  const byLoc = {};
+  orders.forEach(o=>{ if(!byLoc[o.office]) byLoc[o.office]={count:0, revenue:0}; byLoc[o.office].count++; byLoc[o.office].revenue+=o.total; });
+  const locEntries = Object.entries(byLoc).sort((a,b)=>b[1].revenue-a[1].revenue);
+  if(locEntries.length===0){ doc.text('No orders in this period.', marginX, y); y+=6; }
+  else {
+    doc.setFont('helvetica','bold');
+    doc.text('Location', marginX, y); doc.text('Orders', marginX+110, y); doc.text('Revenue', marginX+140, y); y+=5;
+    doc.setFont('helvetica','normal');
+    locEntries.forEach(([loc,d])=>{
+      checkBreak();
+      doc.text(loc.length>45?loc.slice(0,45)+'…':loc, marginX, y);
+      doc.text(String(d.count), marginX+110, y);
+      doc.text(`KES ${d.revenue}`, marginX+140, y);
+      y+=5.5;
+    });
+  }
+  y+=5;
+
+  checkBreak();
+  doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.text('Top items', marginX, y); y+=6;
+  doc.setFont('helvetica','normal'); doc.setFontSize(9);
+  const byItem = {};
+  orders.forEach(o=>o.items.forEach(i=>{ if(!byItem[i.name]) byItem[i.name]={qty:0, revenue:0}; byItem[i.name].qty+=i.qty; byItem[i.name].revenue+=i.price*i.qty; }));
+  const itemEntries = Object.entries(byItem).sort((a,b)=>b[1].qty-a[1].qty);
+  if(itemEntries.length===0){ doc.text('No items sold in this period.', marginX, y); y+=6; }
+  else {
+    doc.setFont('helvetica','bold');
+    doc.text('Item', marginX, y); doc.text('Qty sold', marginX+110, y); doc.text('Revenue', marginX+140, y); y+=5;
+    doc.setFont('helvetica','normal');
+    itemEntries.forEach(([name,d])=>{
+      checkBreak();
+      doc.text(name.length>45?name.slice(0,45)+'…':name, marginX, y);
+      doc.text(String(d.qty), marginX+110, y);
+      doc.text(`KES ${d.revenue}`, marginX+140, y);
+      y+=5.5;
+    });
+  }
+  y+=5;
+
+  checkBreak();
+  doc.setFont('helvetica','bold'); doc.setFontSize(11); doc.text('Cutlery lost / broken', marginX, y); y+=6;
+  doc.setFont('helvetica','normal'); doc.setFontSize(9);
+  if(lost.length===0){ doc.text('None recorded in this period.', marginX, y); y+=6; }
+  else {
+    doc.setFont('helvetica','bold');
+    doc.text('Date', marginX, y); doc.text('Order', marginX+35, y); doc.text('Item', marginX+65, y); doc.text('Qty', marginX+140, y); y+=5;
+    doc.setFont('helvetica','normal');
+    lost.forEach(l=>{
+      checkBreak();
+      doc.text(l.date, marginX, y);
+      doc.text(l.orderId, marginX+35, y);
+      doc.text(TABLEWARE_LABELS[l.item]||l.item, marginX+65, y);
+      doc.text(String(l.qty), marginX+140, y);
+      y+=5.5;
+    });
+  }
+
+  doc.save(`Duos-${label}-Report-${todayISO()}.pdf`);
+  toast(`${label} report downloaded`);
+}
+
+document.getElementById('dailyReportBtn').addEventListener('click', ()=>downloadRangeReport(1, 'Daily'));
+document.getElementById('weeklyReportBtn').addEventListener('click', ()=>downloadRangeReport(7, 'Weekly'));
+document.getElementById('monthlyReportBtn').addEventListener('click', ()=>downloadRangeReport(30, 'Monthly'));
 
 /* ==================================================================
    NAV COUNTS
